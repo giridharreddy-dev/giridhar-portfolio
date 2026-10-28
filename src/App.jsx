@@ -1,0 +1,648 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { profile, projects, skillGroups, projectPath, resolveProject } from './data/site.js';
+import { Icon } from './components/Icon.jsx';
+
+function External({ href, children, className = '', ...rest }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+function SocialLinks() {
+  return (
+    <div className="social-links">
+      <External href={profile.github} aria-label="GitHub">
+        <Icon name="github" />
+      </External>
+      <External href={profile.linkedin} aria-label="LinkedIn">
+        <Icon name="linkedin" />
+      </External>
+      <a href={`mailto:${profile.email}`} aria-label="Email Giridhar">
+        <Icon name="mail" />
+      </a>
+    </div>
+  );
+}
+
+function Header({ home }) {
+  const [menu, setMenu] = useState(false),
+    [theme, setTheme] = useState('dark');
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme || 'dark');
+  }, []);
+  useEffect(() => {
+    const close = (e) => {
+      if (e.key === 'Escape') setMenu(false);
+    };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, []);
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('portfolio-theme', next);
+    } catch {}
+  }
+  const links = [
+    ['Projects', 'projects'],
+    ['About', 'about'],
+    ['Skills', 'skills'],
+  ];
+  return (
+    <header className="header">
+      <div className="container header-inner">
+        <a href="/" className="brand" aria-label={`${profile.shortName} home`}>
+          <span className="brand-symbol">
+            gr<span>.</span>
+          </span>
+          <span>{profile.shortName}</span>
+        </a>
+        <nav
+          id="main-navigation"
+          aria-label="Main navigation"
+          className={menu ? 'nav is-open' : 'nav'}
+        >
+          {links.map(([label, id]) => (
+            <a key={id} href={`${home ? '' : '/'}#${id}`} onClick={() => setMenu(false)}>
+              {label}
+            </a>
+          ))}
+          <a
+            href={`${home ? '' : '/'}#contact`}
+            className="nav-contact"
+            onClick={() => setMenu(false)}
+          >
+            Get in touch <Icon name="external" />
+          </a>
+        </nav>
+        <div className="header-controls">
+          <button
+            className="icon-button theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+          </button>
+          <button
+            className="icon-button menu-toggle"
+            onClick={() => setMenu(!menu)}
+            aria-expanded={menu}
+            aria-controls="main-navigation"
+            aria-label={menu ? 'Close navigation' : 'Open navigation'}
+          >
+            <Icon name={menu ? 'close' : 'menu'} />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+function SectionTitle({ number, kicker, title, description }) {
+  return (
+    <div className="section-heading">
+      <div>
+        <p className="eyebrow">
+          <span>{number}</span>
+          {kicker}
+        </p>
+        <h2>{title}</h2>
+      </div>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
+function Chips({ items }) {
+  return (
+    <ul className="chips" aria-label="Technologies">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero container" aria-labelledby="hero-heading">
+      <div className="hero-main">
+        <p className="eyebrow hero-eyebrow">
+          <span className="status-dot" /> STUDENT DEVELOPER · JNTU ANANTAPUR
+        </p>
+        <p className="hello">Hi, I’m Giridhar.</p>
+        <h1 id="hero-heading">
+          I build for the web.
+          <br />
+          <span>
+            And learn what’s
+            <br className="hero-break" /> underneath.
+          </span>
+        </h1>
+        <p className="hero-description">
+          Computer science student working with{' '}
+          <strong>React, Node.js, Python, Java, and databases.</strong> Turning core concepts into
+          applications I can explain, test, and keep improving.
+        </p>
+        <div className="hero-buttons">
+          <a className="button button-primary" href="#projects">
+            Explore projects <Icon name="arrow" />
+          </a>
+          <a className="button button-secondary" href={`mailto:${profile.email}`}>
+            Let’s connect <Icon name="external" />
+          </a>
+        </div>
+        <div className="hero-footer">
+          <SocialLinks />
+          <span className="hero-divider" />
+          <span>Full stack development & core CS</span>
+        </div>
+      </div>
+      <aside className="hero-aside" aria-label="Featured project">
+        <div className="feature-topline">
+          <span className="micro-label">ON MY WORKBENCH</span>
+          <span className="feature-dot" />
+        </div>
+        <div className="hero-project-image">
+          <img
+            src="/projects/cpms.jpg"
+            width="1265"
+            height="713"
+            alt="CPMS student sample workspace"
+            fetchPriority="high"
+          />
+        </div>
+        <div className="feature-info">
+          <div>
+            <span className="micro-label">FEATURED PROJECT / 01</span>
+            <h2>
+              Campus Placement
+              <br />
+              Management System
+            </h2>
+          </div>
+          <a href="/projects/cpms/" className="circle-link" aria-label="Read the CPMS case study">
+            <Icon name="external" />
+          </a>
+        </div>
+        <div className="feature-bottom">
+          <span>React</span>
+          <i />
+          <span>Node.js</span>
+          <i />
+          <span>MySQL</span>
+        </div>
+        <p className="feature-caption">Actual interface · sample workspace</p>
+      </aside>
+      <a className="scroll-cue" href="#projects">
+        <span className="scroll-line" /> SELECTED WORK BELOW <Icon name="down" />
+      </a>
+    </section>
+  );
+}
+
+function ProjectCard({ project }) {
+  return (
+    <article className={`project-card project-${project.slug}`}>
+      <a
+        href={projectPath(project)}
+        className="project-image-link"
+        aria-label={`Read ${project.name} case study`}
+      >
+        <div className="project-image">
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            width="1200"
+            height="720"
+            loading="lazy"
+          />
+          <span className="image-open">
+            <Icon name="external" />
+          </span>
+        </div>
+      </a>
+      <div className="project-body">
+        <div className="project-meta">
+          <span>{project.category}</span>
+          <span>ACADEMIC PROJECT / {project.index}</span>
+        </div>
+        <h3>
+          <a href={projectPath(project)}>{project.shortName}</a>
+        </h3>
+        <p>{project.summary}</p>
+        <Chips items={project.stack} />
+        <div className="project-actions">
+          <a href={projectPath(project)}>
+            Read case study <Icon name="arrow" />
+          </a>
+          <External href={project.source} className="source-link">
+            <Icon name="github" />
+            Source code
+          </External>
+        </div>
+      </div>
+    </article>
+  );
+}
+function SelectedProjects() {
+  const [filter, setFilter] = useState('All projects');
+  const shown = projects.filter((p) => filter === 'All projects' || p.category === filter);
+  return (
+    <section className="section container" id="projects" aria-labelledby="projects-heading">
+      <SectionTitle
+        number="01"
+        kicker="SELECTED PROJECTS"
+        title={
+          <span id="projects-heading">
+            Built to understand.
+            <br />
+            <span className="muted-heading">Made to work.</span>
+          </span>
+        }
+        description="Selected academic projects. Different problems, different tools, and something learned from each."
+      />
+      <div className="project-filter" role="group" aria-label="Filter projects">
+        {['All projects', ...new Set(projects.map((project) => project.category))].map((item) => (
+          <button
+            key={item}
+            onClick={() => setFilter(item)}
+            aria-pressed={filter === item}
+            className={filter === item ? 'active' : ''}
+          >
+            {item}
+            {item === 'All projects' && <span>{String(projects.length).padStart(2, '0')}</span>}
+          </button>
+        ))}
+      </div>
+      <p className="sr-only" role="status">
+        Showing {shown.length} {shown.length === 1 ? 'project' : 'projects'}
+      </p>
+      <div className={`projects-grid ${filter === 'All projects' ? 'all-projects' : ''}`}>
+        {shown.map((p) => (
+          <ProjectCard key={p.slug} project={p} />
+        ))}
+      </div>
+      <div className="section-footnote">
+        <span>Each case study covers the implementation and its limits.</span>
+        <External href={profile.github}>
+          More on GitHub <Icon name="external" />
+        </External>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="about-section" id="about">
+      <div className="container about-grid">
+        <div className="about-main">
+          <p className="eyebrow">
+            <span>02</span>ABOUT ME
+          </p>
+          <h2>
+            Curious about the interface.
+            <br />
+            <span className="muted-heading">Interested in the system.</span>
+          </h2>
+          <p className="about-lead">
+            I’m {profile.name}, a B.Tech computer science student at {profile.university}.
+          </p>
+          <p>
+            I enjoy connecting the pieces of an application: what someone sees in the browser, the
+            request it sends, the logic on the server, and the data behind it.
+          </p>
+          <p>
+            My current work spans full stack web development, Python applications, and Java
+            networking. Alongside projects, I’m building stronger foundations in data structures,
+            algorithms, and core computer science while preparing for GATE CSE.
+          </p>
+          <External className="inline-link" href={profile.leetcode}>
+            Follow my problem-solving practice <Icon name="external" />
+          </External>
+        </div>
+        <div className="about-notes">
+          <div className="note-card">
+            <div className="note-heading">
+              <Icon name="book" />
+              <span>EDUCATION</span>
+            </div>
+            <h3>{profile.education}</h3>
+            <p>{profile.university}</p>
+            <span className="note-status">
+              <span className="status-dot" />
+              Currently studying
+            </span>
+          </div>
+          <div className="note-card focus-card">
+            <div className="note-heading">
+              <Icon name="code" />
+              <span>WHAT I’M FOCUSING ON</span>
+            </div>
+            <ul>
+              <li>Building complete applications</li>
+              <li>Writing clearer, maintainable code</li>
+              <li>DSA and core CS for GATE</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Skills() {
+  return (
+    <section className="section container" id="skills">
+      <SectionTitle
+        number="03"
+        kicker="SKILLS & TOOLS"
+        title={
+          <>
+            The stack behind
+            <br />
+            <span className="muted-heading">the projects.</span>
+          </>
+        }
+        description="Technologies I use in my projects and foundations I’m actively strengthening."
+      />
+      <div className="skills-grid">
+        {skillGroups.map((g) => (
+          <article className="skill-card" key={g.title}>
+            <span className="skill-icon">
+              <Icon name={g.icon} />
+            </span>
+            <h3>{g.title}</h3>
+            <Chips items={g.items} />
+            <a className="skill-proof" href={g.href}>
+              {g.proof}
+              <Icon name="external" />
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [copyState, setCopyState] = useState('idle');
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  async function copyEmail() {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      copied = true;
+    } catch {
+      const f = document.createElement('textarea');
+      f.value = profile.email;
+      f.readOnly = true;
+      f.className = 'clipboard-field';
+      document.body.append(f);
+      f.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {}
+      f.remove();
+    }
+    setCopyState(copied ? 'copied' : 'manual');
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopyState('idle'), 5000);
+  }
+  return (
+    <section className="contact-section container" id="contact">
+      <div className="contact-panel">
+        <div>
+          <p className="eyebrow">
+            <span>04</span>CONTACT
+          </p>
+          <h2>
+            Have something
+            <br />
+            <span>in mind?</span>
+          </h2>
+          <p>
+            A project idea, a technical question, or a chance to learn.
+            <br className="desktop-only" />
+            I’d be glad to hear from you.
+          </p>
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            {profile.email}
+            <Icon name="external" />
+          </a>
+        </div>
+        <div className="contact-side">
+          <a className="button button-primary" href={`mailto:${profile.email}`}>
+            Send an email <Icon name="mail" />
+          </a>
+          <button className="copy-button" onClick={copyEmail}>
+            <Icon name={copyState === 'copied' ? 'check' : 'copy'} />
+            {copyState === 'copied' ? 'Email copied' : 'Copy email address'}
+          </button>
+          <p className="copy-status" role="status">
+            {copyState === 'manual'
+              ? 'Copy is unavailable here. Select the email address to copy it.'
+              : copyState === 'copied'
+                ? 'Copied to clipboard.'
+                : ''}
+          </p>
+          <div className="contact-social">
+            <External href={profile.github}>
+              <Icon name="github" />
+              GitHub
+              <Icon name="external" />
+            </External>
+            <External href={profile.linkedin}>
+              <Icon name="linkedin" />
+              LinkedIn
+              <Icon name="external" />
+            </External>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Footer() {
+  return (
+    <footer className="footer container">
+      <div>
+        <a href="/" className="footer-name">
+          {profile.name}
+          <span>.</span>
+        </a>
+        <p>Student developer. Always a work in progress.</p>
+      </div>
+      <div className="footer-right">
+        <span>Built with React · {new Date().getFullYear()}</span>
+        <a href="#main">
+          Back to top
+          <Icon name="down" />
+        </a>
+      </div>
+    </footer>
+  );
+}
+
+function ProjectPage({ project }) {
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  return (
+    <main id="main" className="case-page">
+      <div className="container">
+        <a className="back-link" href="/#projects">
+          <Icon name="arrow" />
+          All projects
+        </a>
+        <div className="case-header">
+          <p className="eyebrow">
+            <span>{project.index}</span>
+            {project.category.toUpperCase()} · ACADEMIC PROJECT
+          </p>
+          <h1>{project.name}</h1>
+          <p className="case-tagline">{project.tagline}</p>
+          <Chips items={project.stack} />
+          <External href={project.source} className="button button-secondary">
+            <Icon name="github" />
+            Explore source code
+            <Icon name="external" />
+          </External>
+        </div>
+        <figure className={`case-figure figure-${project.slug}`}>
+          <img src={project.image} alt={project.imageAlt} width="1200" height="720" />
+          <figcaption>{project.imageCaption}</figcaption>
+        </figure>
+        <div className="case-content">
+          <aside className="case-toc" aria-label="Case study navigation">
+            <span className="micro-label">IN THIS PROJECT</span>
+            <a href="#overview">Overview</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#decisions">Technical decisions</a>
+            <a href="#scope">Scope & limitations</a>
+            <a href="#run">Explore the project</a>
+          </aside>
+          <div className="case-prose">
+            <section id="overview">
+              <p className="eyebrow">THE PROBLEM & IMPLEMENTATION</p>
+              <h2>Overview</h2>
+              <p>{project.overview}</p>
+              <p>{project.implementation}</p>
+              <h3>Core workflows</h3>
+              <ul>
+                {project.features.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </section>
+            <section id="architecture">
+              <p className="eyebrow">HOW THE PIECES CONNECT</p>
+              <h2>Architecture</h2>
+              <div className="architecture-steps">
+                {project.architecture.map((step, i) => (
+                  <React.Fragment key={step.title}>
+                    <div>
+                      <span className="micro-label">{step.title}</span>
+                      <h3>{step.value}</h3>
+                      <p>{step.detail}</p>
+                    </div>
+                    {i < project.architecture.length - 1 && <Icon name="arrow" />}
+                  </React.Fragment>
+                ))}
+              </div>
+              <Chips items={project.concepts} />
+            </section>
+            <section id="decisions">
+              <p className="eyebrow">UNDER THE HOOD</p>
+              <h2>Technical decisions</h2>
+              {project.decisions.map((d, i) => (
+                <article className="decision" key={d.title}>
+                  <span>0{i + 1}</span>
+                  <div>
+                    <h3>{d.title}</h3>
+                    <p>{d.text}</p>
+                  </div>
+                </article>
+              ))}
+            </section>
+            <section id="scope">
+              <p className="eyebrow">WHAT THIS PROJECT CLAIMS</p>
+              <h2>Scope & limitations</h2>
+              <div className="scope-note">
+                <p>{project.limitations}</p>
+              </div>
+            </section>
+            <section id="run">
+              <p className="eyebrow">TAKE A CLOSER LOOK</p>
+              <h2>Explore the project</h2>
+              <ol>
+                {project.setup.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+              <p className="small-note">
+                Use the repository README for current commands and configuration. Source is linked
+                below; a public hosted application demo is not claimed.
+              </p>
+              <External href={project.source} className="button button-primary">
+                Open repository
+                <Icon name="external" />
+              </External>
+            </section>
+          </div>
+        </div>
+        <a className="next-project" href={projectPath(next)}>
+          <div>
+            <span className="micro-label">NEXT PROJECT</span>
+            <h2>{next.name}</h2>
+          </div>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </main>
+  );
+}
+function NotFound() {
+  return (
+    <main id="main" className="not-found container">
+      <p className="eyebrow">404 / PAGE NOT FOUND</p>
+      <h1>
+        This page took
+        <br />a different path.
+      </h1>
+      <p>The link may have moved. The projects are still here.</p>
+      <a className="button button-primary" href="/">
+        Back to the portfolio
+        <Icon name="arrow" />
+      </a>
+    </main>
+  );
+}
+export function App({ path = '/' }) {
+  const home = path === '/' || path === '/index.html';
+  const project = resolveProject(path);
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header home={home} />
+      {home ? (
+        <main id="main">
+          <Hero />
+          <SelectedProjects />
+          <About />
+          <Skills />
+          <Contact />
+        </main>
+      ) : project ? (
+        <ProjectPage project={project} />
+      ) : (
+        <NotFound />
+      )}
+      <Footer />
+    </>
+  );
+}
