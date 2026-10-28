@@ -24,6 +24,7 @@ export const projects = [
       'A placement portal connecting student applications, recruiter decisions, and campus administration.',
     stack: ['React', 'Node.js', 'Express', 'MySQL'],
     source: `${profile.github}/campus-placement-management-system/tree/main/CPMS-React`,
+    demo: 'https://giridharreddy-dev.github.io/campus-placement-management-system/',
     image: '/projects/cpms.jpg',
     imageAlt:
       'Real CPMS browser-only sample workspace, with student navigation, opportunities, and application summaries.',
@@ -31,7 +32,7 @@ export const projects = [
     overview:
       'Campus placements involve more than listing jobs. Students need to track applications, recruiters need to manage candidates, and placement officers need a wider view. CPMS brings those workflows into a role-based application.',
     implementation:
-      'The React implementation uses an Express API and MySQL for authenticated workflows. A separate /demo route runs with sample localStorage data, making the interface explorable without setting up the database.',
+      'The React implementation uses an Express API and MySQL for authenticated workflows. A separate sample workspace runs with localStorage data. Its standalone browser edition is hosted on GitHub Pages, so visitors can explore it without setting up the API or database.',
     features: [
       'Student opportunity discovery, application tracking, and interview schedules',
       'Recruiter candidate review, selection stages, and interview management',
@@ -62,9 +63,10 @@ export const projects = [
       },
     ],
     limitations:
-      'Academic demonstration, not a production placement service. The sample workspace sends no real applications. Automatic academic eligibility enforcement is not implemented.',
+      'Academic demonstration, not a production placement service. The hosted sample workspace uses browser storage and sends no real applications. The Express API and MySQL database are not deployed with this demo. Automatic academic eligibility enforcement is not implemented.',
     setup: [
-      'Open the React folder in the repository.',
+      'Try the hosted browser demo for sample student, recruiter, and placement-officer workflows.',
+      'For the authenticated portal, open the React folder in the repository.',
       'Install dependencies and start Vite as described in its README.',
       'Open /demo for the browser-only sample workspace. Set up the API and MySQL separately for authenticated workflows.',
     ],
@@ -230,3 +232,71 @@ export function projectPath(project) {
 export function resolveProject(path) {
   return projects.find((project) => path.replace(/\/$/, '') === `/projects/${project.slug}`);
 }
+
+// Live destinations and their actual hosting boundaries. Keep source-only work separate.
+export const liveApps = [
+  {
+    name: 'Campus Placement System',
+    category: 'Full stack project · browser demo',
+    description:
+      'Explore student applications, recruiter pipelines, and placement-officer views with fictional sample data.',
+    note: 'This demo uses localStorage. The Node.js API and MySQL portal require local setup.',
+    url: 'https://giridharreddy-dev.github.io/campus-placement-management-system/',
+    source: `${profile.github}/campus-placement-management-system`,
+    stack: ['React', 'GitHub Pages'],
+    featured: true,
+  },
+  {
+    name: 'SmartGovAI',
+    category: 'Python · hosted application',
+    description:
+      'The original Telugu-first scheme-discovery prototype, with offline/PWA features and optional online AI assistance.',
+    note: 'Python / Flask application on Render. Primary developer; implemented using AI coding tools.',
+    url: 'https://smartgovai-2026.onrender.com/',
+    source: `${profile.github}/SmartGovAI-2026`,
+    stack: ['Python', 'Flask', 'PWA'],
+    featured: true,
+  },
+  {
+    name: 'SmartGovAI v2',
+    category: 'Google AI Studio · hosted application',
+    description:
+      'A separate Telugu-first SmartGovAI interface, built with Google AI Studio and hosted there.',
+    note: 'Independent academic prototype. Scheme information and eligibility need verification with official sources.',
+    url: 'https://smartgovai.ai.studio',
+    source: `${profile.github}/SmaerGovAI-v2`,
+    sourceLabel: 'Related repository',
+    stack: ['Google AI Studio', 'Telugu-first UI'],
+    featured: true,
+  },
+  {
+    name: 'AlgoTrace',
+    category: 'Python · interactive algorithm lab',
+    description:
+      'Step through 32 algorithms, predict decisions, and compare sorting operations on the same input.',
+    note: 'Runs the original Python code in a WebAssembly worker. The first run downloads the Python runtime.',
+    url: 'https://giridharreddy-dev.github.io/algotrace/',
+    source: `${profile.github}/algotrace`,
+    stack: ['Python', 'WebAssembly', 'GitHub Pages'],
+  },
+  {
+    name: 'Password Generator',
+    category: 'JavaScript · browser utility',
+    description:
+      'Choose a length and character sets, generate a password or batch, and copy or download the result.',
+    note: 'Uses browser Web Crypto. Passwords stay in the tab unless you choose to copy or download them.',
+    url: 'https://giridharreddy-dev.github.io/password-generator/',
+    source: `${profile.github}/password-generator`,
+    stack: ['JavaScript', 'Web Crypto', 'GitHub Pages'],
+  },
+  {
+    name: 'CrushCache',
+    category: 'JavaScript · entertainment experiment',
+    description:
+      'A playful FLAMES-inspired interaction with animated results. Use sample names or nicknames.',
+    note: 'Browser-only edition: no name submissions are collected. Scores are entertainment, not relationship predictions.',
+    url: 'https://giridharreddy-dev.github.io/crushcache/',
+    source: `${profile.github}/crushcache`,
+    stack: ['HTML', 'CSS', 'JavaScript'],
+  },
+];

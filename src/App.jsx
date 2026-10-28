@@ -1,5 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { profile, projects, skillGroups, projectPath, resolveProject } from './data/site.js';
+import {
+  profile,
+  projects,
+  skillGroups,
+  projectPath,
+  resolveProject,
+  liveApps,
+} from './data/site.js';
 import { Icon } from './components/Icon.jsx';
 
 function External({ href, children, className = '', ...rest }) {
@@ -71,6 +78,9 @@ function Header({ home }) {
               {label}
             </a>
           ))}
+          <a href="/links/" onClick={() => setMenu(false)}>
+            Live apps
+          </a>
           <a
             href={`${home ? '' : '/'}#contact`}
             className="nav-contact"
@@ -293,9 +303,9 @@ function SelectedProjects() {
       </div>
       <div className="section-footnote">
         <span>Each case study covers the implementation and its limits.</span>
-        <External href={profile.github}>
-          More on GitHub <Icon name="external" />
-        </External>
+        <a href="/links/">
+          Try all live apps <Icon name="arrow" />
+        </a>
       </div>
     </section>
   );
@@ -638,6 +648,70 @@ function ProjectPage({ project }) {
     </main>
   );
 }
+function LiveAppsPage() {
+  return (
+    <main id="main" className="live-page container">
+      <a className="back-link" href="/">
+        <Icon name="arrow" />
+        Back to the portfolio
+      </a>
+      <header className="live-heading">
+        <p className="eyebrow">
+          <span>PLAY / EXPLORE</span>PROJECT DIRECTORY
+        </p>
+        <h1>
+          Less reading.
+          <br />
+          <span className="muted-heading">More trying.</span>
+        </h1>
+        <p>
+          Open an application, explore a sample workflow, or inspect the source. Each project
+          explains what runs online and what stays in your browser.
+        </p>
+      </header>
+      <div className="live-grid">
+        {liveApps.map((app, index) => (
+          <article className="live-card" key={app.name}>
+            <div className="live-card-top">
+              <span className="micro-label">{app.category}</span>
+              <span className="live-number">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <h2>{app.name}</h2>
+            <p className="live-description">{app.description}</p>
+            <Chips items={app.stack} />
+            <p className="live-note">{app.note}</p>
+            <div className="live-actions">
+              <External href={app.url} className="button button-primary">
+                Open app <Icon name="external" />
+              </External>
+              <External href={app.source} className="inline-link">
+                <Icon name="github" />
+                {app.sourceLabel || 'Source code'}
+              </External>
+            </div>
+          </article>
+        ))}
+      </div>
+      <aside className="local-project-note">
+        <div>
+          <p className="eyebrow">RUN LOCALLY</p>
+          <h2>RemoteFS</h2>
+          <p>
+            A Java RMI file-system project for a local network. Read the case study for its
+            architecture and setup.
+          </p>
+        </div>
+        <a href="/projects/remotefs/" className="button button-secondary">
+          Read case study <Icon name="arrow" />
+        </a>
+      </aside>
+      <p className="directory-footnote">
+        Academic projects and experiments. SmartGovAI is an independent prototype, not an official
+        government service. Availability can depend on the hosting provider.
+      </p>
+    </main>
+  );
+}
 function NotFound() {
   return (
     <main id="main" className="not-found container">
@@ -657,6 +731,7 @@ function NotFound() {
 export function App({ path = '/' }) {
   const home = path === '/' || path === '/index.html';
   const project = resolveProject(path);
+  const livePage = path === '/links/' || path === '/links/index.html' || path === '/links';
   return (
     <>
       <a className="skip-link" href="#main">
@@ -671,6 +746,8 @@ export function App({ path = '/' }) {
           <Skills />
           <Contact />
         </main>
+      ) : livePage ? (
+        <LiveAppsPage />
       ) : project ? (
         <ProjectPage project={project} />
       ) : (

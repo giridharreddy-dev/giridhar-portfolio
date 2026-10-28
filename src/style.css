@@ -1983,3 +1983,129 @@ h2 {
   object-fit: cover;
   object-position: top;
 }
+
+/* Application directory */
+.live-page {
+  padding-top: 54px;
+  padding-bottom: 100px;
+}
+.live-heading {
+  max-width: 780px;
+  padding: 35px 0 58px;
+}
+.live-heading h1 {
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  margin: 22px 0;
+}
+.live-heading > p:last-child {
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.8;
+}
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.live-card {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.live-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.live-card-top .micro-label {
+  line-height: 1.7;
+}
+.live-number {
+  font-size: 1.4rem;
+  color: var(--muted);
+  opacity: 0.55;
+}
+.live-card h2 {
+  margin: 25px 0 12px;
+  font-size: 1.65rem;
+  letter-spacing: -0.035em;
+}
+.live-description {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+.live-card .chips {
+  margin-bottom: 22px;
+}
+.live-note {
+  font-size: 0.83rem;
+  line-height: 1.8;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: auto;
+}
+.live-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 16px;
+}
+.live-actions .inline-link {
+  font-size: 0.82rem;
+}
+.local-project-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px;
+  margin-top: 32px;
+}
+.local-project-note h2 {
+  margin: 12px 0;
+}
+.local-project-note p:not(.eyebrow) {
+  max-width: 590px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.local-project-note .button {
+  flex-shrink: 0;
+}
+.directory-footnote {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  margin-top: 28px;
+  max-width: 800px;
+}
+@media (max-width: 760px) {
+  .live-grid {
+    grid-template-columns: 1fr;
+  }
+  .live-card {
+    padding: 24px;
+  }
+  .live-page {
+    padding-top: 30px;
+  }
+  .local-project-note {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+  .live-heading {
+    padding-bottom: 30px;
+  }
+}

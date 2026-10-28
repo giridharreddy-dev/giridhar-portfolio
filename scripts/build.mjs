@@ -29,6 +29,12 @@ const routes = [
     description:
       'Computer science student at JNTU Anantapur building with React, Node.js, Python, Java, and databases. Explore selected projects and technical case studies.',
   },
+  {
+    route: '/links/',
+    title: `Live apps — ${profile.shortName}`,
+    description:
+      'Try CPMS, both SmartGovAI versions, AlgoTrace, and browser utilities. Explore live applications with clear hosting and data boundaries.',
+  },
   ...projects.map((project) => ({
     route: projectPath(project),
     title: `${project.name} — ${profile.shortName}`,

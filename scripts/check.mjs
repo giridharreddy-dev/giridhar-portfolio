@@ -3,7 +3,7 @@ import { readFile, access, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { profile, projects, projectPath } from '../src/data/site.js';
 
-const routes = ['/', ...projects.map(projectPath), '/404.html'];
+const routes = ['/', '/links/', ...projects.map(projectPath), '/404.html'];
 const fileFor = (route) =>
   route.endsWith('.html')
     ? `dist${route}`

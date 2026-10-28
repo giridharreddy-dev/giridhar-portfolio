@@ -43,3 +43,9 @@ After an update, rerun formatting, build/link checks, and browser review. Keep N
 Git records the source history. Before a large redesign, create a branch or tag. Restore a known good revision, build it, and publish that revision through Sites if needed. Do not rewrite repository history as a routine rollback method.
 
 The local `.openai/hosting.json` identifies the existing Site. Preserve its ID when updating that Site. It is configuration, not a credential. Never commit temporary write tokens or authentication headers.
+
+## Live-app directory
+
+`liveApps` in `src/data/site.js` drives `/links/`. Verify each destination before changing a URL. Keep browser-only data boundaries and the separate Render / Google AI Studio versions explicit.
+
+The CPMS React, AlgoTrace, and CrushCache repositories now have GitHub Actions workflows that build and deploy GitHub Pages after pushes to main. CPMS deploys changes under `CPMS-React/`. Password Generator uses its pre-existing main-branch Pages deployment and a separate test workflow. Check Actions before assuming a push is live. These workflows do not publish this private portfolio repository.

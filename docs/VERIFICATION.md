@@ -7,8 +7,8 @@ Review date: 28 October 2026.
 - Reproducible dependency installation from the lockfile.
 - Prettier formatting check.
 - Production client build and build-time React rendering.
-- Five HTML pages: home, three case studies, and the not-found page.
-- 109 internal links and asset references checked, including hash anchors and the contribution section.
+- Six HTML pages: home, live-app directory, three case studies, and the not-found page.
+- 130 internal links and asset references checked, including hash anchors and the contribution section.
 - Unique element IDs, one H1 per page, canonical metadata, social image, sitemap, and font assets checked.
 - Dependency installation audit reported no known vulnerabilities at the time of this review. This is not a security audit of the application or the featured projects.
 
@@ -26,3 +26,14 @@ Review date: 28 October 2026.
 ## Limits of verification
 
 No Lighthouse performance score, search-engine ranking, screen-reader certification, or formal accessibility conformance is claimed. The featured applications were not all rerun or independently security-audited during this portfolio task. Their descriptions are grounded in published repository documentation, with a fresh sample-workspace capture for CPMS.
+
+## GitHub-hosted demos — 28 October 2026
+
+- CPMS React: 23 existing tests pass. Standalone sample build opens at the GitHub project subpath; sample applications and role switching work. On the public URL, a new sample application persisted through reload. It does not deploy the Express API, MySQL, or Angular implementation.
+- AlgoTrace: 33 Python tests pass. Browser edition runs the original Python modules through a self-hosted Pyodide module worker. Local browser checks completed sorting [3, 2, 1] to [1, 2, 3], side-by-side traces, and all 14 sort comparisons. Public GitHub Pages startup also completed and sorted [3, 2, 1] to [1, 2, 3]. The initial runtime download was slow on the checked connection.
+- Password Generator: four generation/validation tests pass. Browser settings, 48-character numbers-only indicator, batch feedback, and empty-set validation checked. Browser observation redacts generated password fields, so character-content assertions rely on the core tests.
+- CrushCache: sample-name calculation produces a result in browser-only mode and reports no submissions. Netlify/Airtable/Redis functions are not deployed to Pages. Sharing controls were not exercised.
+- GitHub Actions deployment runs succeeded for all four public repositories. Password Generator retains its existing branch-based Pages configuration; the other three deploy built artifacts through Actions.
+- SmartGovAI v2's supplied AI Studio URL opens its Telugu interface. The directory attributes Google AI Studio to the user's confirmation and labels the GitHub code as a related repository, without claiming it matches the hosted build.
+
+- The new directory was checked at desktop size and 390/320 CSS pixels, including phone navigation and light/dark themes. No horizontal overflow or React console errors were found in those checks.

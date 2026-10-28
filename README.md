@@ -1,6 +1,6 @@
 # Giridhar Reddy Challa — Portfolio
 
-A personal developer portfolio built with React and Vite. Includes a responsive home page, three permanent project case studies, persistent dark/light themes, project filters, and accessible contact actions. Production pages are prerendered to HTML, then hydrated by React.
+A personal developer portfolio built with React and Vite. Includes a responsive home page, three permanent project case studies, a live-app directory, persistent dark/light themes, project filters, and accessible contact actions. Production pages are prerendered to HTML, then hydrated by React.
 
 ## Quick start on Windows
 
@@ -25,7 +25,8 @@ npm run preview
 
 Edit **`src/data/site.js`** for profile facts, email, social links, project summaries, technologies, case studies, and the canonical website origin. Most content updates need no component changes.
 
-- Add projects to the `projects` array with a unique `slug`.
+- Add case studies to the `projects` array with a unique `slug`.
+- Maintain browser-app URLs, stack, and hosting notes in `liveApps`.
 - Add the matching image to `public/projects/`.
 - Include the required fields used by the existing project entries.
 - Project counts, categories, case-study routes, and sitemap entries update from the project data automatically.
@@ -52,6 +53,7 @@ public/theme.js          Small theme initializer, runs before paint
 ## Production pages
 
 - `/`
+- `/links/`
 - `/projects/cpms/`
 - `/projects/smartgov/`
 - `/projects/remotefs/`
