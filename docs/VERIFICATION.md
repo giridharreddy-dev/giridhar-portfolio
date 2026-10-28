@@ -8,7 +8,7 @@ Review date: 28 October 2026.
 - Prettier formatting check.
 - Production client build and build-time React rendering.
 - Five HTML pages: home, three case studies, and the not-found page.
-- 108 internal links and asset references checked, including hash anchors.
+- 109 internal links and asset references checked, including hash anchors and the contribution section.
 - Unique element IDs, one H1 per page, canonical metadata, social image, sitemap, and font assets checked.
 - Dependency installation audit reported no known vulnerabilities at the time of this review. This is not a security audit of the application or the featured projects.
 

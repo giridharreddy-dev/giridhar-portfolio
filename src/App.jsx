@@ -135,17 +135,17 @@ function Hero() {
         </p>
         <p className="hello">Hi, I’m Giridhar.</p>
         <h1 id="hero-heading">
-          I build for the web.
+          Campus placements.
           <br />
           <span>
-            And learn what’s
-            <br className="hero-break" /> underneath.
+            Telugu-first
+            <br className="hero-break" /> web apps.
           </span>
         </h1>
         <p className="hero-description">
-          Computer science student working with{' '}
-          <strong>React, Node.js, Python, Java, and databases.</strong> Turning core concepts into
-          applications I can explain, test, and keep improving.
+          I’m {profile.name}, a computer science student at {profile.university}. My academic
+          projects include a <strong>React, Node.js, and MySQL placement portal</strong> and a{' '}
+          <strong>Telugu-first welfare PWA built with Python and Flask.</strong>
         </p>
         <div className="hero-buttons">
           <a className="button button-primary" href="#projects">
@@ -239,6 +239,11 @@ function ProjectCard({ project }) {
           <a href={projectPath(project)}>
             Read case study <Icon name="arrow" />
           </a>
+          {project.demo && (
+            <External href={project.demo} className="demo-link">
+              Try hosted app <Icon name="external" />
+            </External>
+          )}
           <External href={project.source} className="source-link">
             <Icon name="github" />
             Source code
@@ -313,8 +318,9 @@ function About() {
             I’m {profile.name}, a B.Tech computer science student at {profile.university}.
           </p>
           <p>
-            I enjoy connecting the pieces of an application: what someone sees in the browser, the
-            request it sends, the logic on the server, and the data behind it.
+            For SmartGovAI, I was the primary developer. I implemented the interface, backend,
+            offline support, AI integration, and testing workflow using AI coding tools throughout
+            development.
           </p>
           <p>
             My current work spans full stack web development, Python applications, and Java
@@ -346,7 +352,7 @@ function About() {
             <ul>
               <li>Building complete applications</li>
               <li>Writing clearer, maintainable code</li>
-              <li>DSA and core CS for GATE</li>
+              <li>DSA and core CS fundamentals</li>
             </ul>
           </div>
         </div>
@@ -504,12 +510,25 @@ function ProjectPage({ project }) {
           </p>
           <h1>{project.name}</h1>
           <p className="case-tagline">{project.tagline}</p>
+          {project.role && (
+            <p className="project-role">
+              <strong>My role: {project.role}</strong>
+              {project.developmentApproach && <span>{project.developmentApproach}</span>}
+            </p>
+          )}
           <Chips items={project.stack} />
-          <External href={project.source} className="button button-secondary">
-            <Icon name="github" />
-            Explore source code
-            <Icon name="external" />
-          </External>
+          <div className="case-actions">
+            {project.demo && (
+              <External href={project.demo} className="button button-primary">
+                Try hosted app <Icon name="external" />
+              </External>
+            )}
+            <External href={project.source} className="button button-secondary">
+              <Icon name="github" />
+              Explore source code
+              <Icon name="external" />
+            </External>
+          </div>
         </div>
         <figure className={`case-figure figure-${project.slug}`}>
           <img src={project.image} alt={project.imageAlt} width="1200" height="720" />
@@ -518,6 +537,7 @@ function ProjectPage({ project }) {
         <div className="case-content">
           <aside className="case-toc" aria-label="Case study navigation">
             <span className="micro-label">IN THIS PROJECT</span>
+            {project.contribution && <a href="#my-role">My role</a>}
             <a href="#overview">Overview</a>
             <a href="#architecture">Architecture</a>
             <a href="#decisions">Technical decisions</a>
@@ -525,6 +545,13 @@ function ProjectPage({ project }) {
             <a href="#run">Explore the project</a>
           </aside>
           <div className="case-prose">
+            {project.contribution && (
+              <section id="my-role">
+                <p className="eyebrow">OWNERSHIP & DEVELOPMENT APPROACH</p>
+                <h2>My role</h2>
+                <p>{project.contribution}</p>
+              </section>
+            )}
             <section id="overview">
               <p className="eyebrow">THE PROBLEM & IMPLEMENTATION</p>
               <h2>Overview</h2>
@@ -583,13 +610,20 @@ function ProjectPage({ project }) {
                 ))}
               </ol>
               <p className="small-note">
-                Use the repository README for current commands and configuration. Source is linked
-                below; a public hosted application demo is not claimed.
+                {project.demo
+                  ? 'Try the hosted application, or use the repository README for local setup commands and configuration.'
+                  : 'Use the repository README for current commands and configuration. Source is linked below; a public hosted application demo is not claimed.'}
               </p>
-              <External href={project.source} className="button button-primary">
-                Open repository
-                <Icon name="external" />
-              </External>
+              <div className="case-actions">
+                {project.demo && (
+                  <External href={project.demo} className="button button-primary">
+                    Try hosted app <Icon name="external" />
+                  </External>
+                )}
+                <External href={project.source} className="button button-secondary">
+                  Open repository <Icon name="external" />
+                </External>
+              </div>
             </section>
           </div>
         </div>

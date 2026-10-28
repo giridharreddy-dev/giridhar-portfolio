@@ -82,7 +82,7 @@ The output is also portable to a static host that serves directory `index.html` 
 Project descriptions are grounded in the owner's GitHub profile and published READMEs. This portfolio does not claim professional employment, production adoption, expert proficiency, or freshly measured test statistics for the featured projects.
 
 - CPMS imagery is a real capture of the local browser-only sample workspace. Its accounts and opportunities are fictional sample data. The authenticated MySQL portal is a separate execution mode.
-- SmartGovAI and RemoteFS images are original architecture diagrams, not application screenshots.
+- SmartGovAI imagery is a real capture of the owner-supplied Render application in Telugu. RemoteFS uses an original architecture diagram.
 - SmartGovAI is identified as an independent academic prototype with optional online AI features.
 - RemoteFS describes the published Java CLI/RMI project, without importing unpublished local GUI features.
 - Third-party font licensing is preserved in `public/inter-license.txt`.

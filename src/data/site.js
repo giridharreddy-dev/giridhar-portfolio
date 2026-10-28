@@ -76,15 +76,20 @@ export const projects = [
     index: '02',
     name: 'SmartGovAI',
     shortName: 'SmartGovAI',
+    role: 'Primary developer',
+    developmentApproach: 'AI-assisted implementation',
+    contribution:
+      'I implemented the application using AI coding tools throughout development. My work covered the Telugu/English interface, Flask backend, offline/PWA support, Gemini integration, and the testing workflow.',
     tagline: 'Information that starts with accessibility.',
     summary:
       'A Telugu-first welfare-scheme discovery prototype with offline browsing and optional online AI assistance.',
     stack: ['Python', 'Flask', 'JavaScript', 'SQLite', 'PWA'],
     source: `${profile.github}/SmartGovAI-2026`,
-    image: '/projects/smartgov.svg',
+    demo: 'https://smartgovai-2026.onrender.com/',
+    image: '/projects/smartgov.jpg',
     imageAlt:
-      'Architecture diagram separating the offline scheme catalogue from optional online Gemini assistance.',
-    imageCaption: 'Architecture illustration · based on the documented implementation',
+      'Actual hosted SmartGovAI Telugu interface with language controls, scheme search, and health-scheme cards.',
+    imageCaption: 'Actual Telugu interface · hosted SmartGovAI application (SmartGov Health)',
     overview:
       'Scheme information can be difficult to navigate when language, connectivity, and digital familiarity become barriers. SmartGovAI explores a Telugu-first interface with an offline catalogue and optional assistance for online questions.',
     implementation:
