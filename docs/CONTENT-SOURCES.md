@@ -22,3 +22,5 @@ The owner supplied `https://smartgovai-2026.onrender.com/` as SmartGovAI's hoste
 The owner supplied `https://smartgovai.ai.studio` and confirmed building and hosting SmartGovAI v2 through Google AI Studio. Its public Telugu interface was opened in a browser. The SmaerGovAI-v2 GitHub repository is labelled related source because equality with the hosted AI Studio build was not established. The original Python SmartGovAI remains separately linked to Render.
 
 The CPMS, AlgoTrace, Password Generator, and CrushCache links point to GitHub Pages deployments verified during this update. Their hosting notes describe the built edition rather than implying all repository servers are online. RemoteFS remains source/local setup because a Java RMI CLI does not become a browser application by uploading it to Pages. The old SmartGovAI repository and profile README are not duplicated as separate live applications.
+
+RemoteFS Cloud was also opened at its existing deployment URL and displays its file-workspace interface. It is listed separately from Java RMI; the Java repository is not represented as its source. No private workspace files were opened or modified.

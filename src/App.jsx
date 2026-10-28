@@ -684,10 +684,12 @@ function LiveAppsPage() {
               <External href={app.url} className="button button-primary">
                 Open app <Icon name="external" />
               </External>
-              <External href={app.source} className="inline-link">
-                <Icon name="github" />
-                {app.sourceLabel || 'Source code'}
-              </External>
+              {app.source && (
+                <External href={app.source} className="inline-link">
+                  <Icon name="github" />
+                  {app.sourceLabel || 'Source code'}
+                </External>
+              )}
             </div>
           </article>
         ))}

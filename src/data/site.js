@@ -236,6 +236,14 @@ export function resolveProject(path) {
 // Live destinations and their actual hosting boundaries. Keep source-only work separate.
 export const liveApps = [
   {
+    name: 'RemoteFS Cloud',
+    category: 'Web application · file workspace',
+    description: 'A browser workspace for managing files, folders, versions, and share links.',
+    note: 'Sign in to manage your own files. This cloud application is separate from the Java RMI local-network project.',
+    url: 'https://remotefs-cloud-giridhar.blondhawk257.chatgpt.site',
+    stack: ['Cloud application', 'File management'],
+  },
+  {
     name: 'Campus Placement System',
     category: 'Full stack project · browser demo',
     description:
