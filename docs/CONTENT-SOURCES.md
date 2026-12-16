@@ -24,3 +24,11 @@ The owner supplied `https://smartgovai.ai.studio` and confirmed building and hos
 The CPMS, AlgoTrace, Password Generator, and CrushCache links point to GitHub Pages deployments verified during this update. Their hosting notes describe the built edition rather than implying all repository servers are online. RemoteFS remains source/local setup because a Java RMI CLI does not become a browser application by uploading it to Pages. The old SmartGovAI repository and profile README are not duplicated as separate live applications.
 
 RemoteFS Cloud was also opened at its existing deployment URL and displays its file-workspace interface. It is listed separately from Java RMI; the Java repository is not represented as its source. No private workspace files were opened or modified.
+
+## Content accuracy update — 16 December 2026
+
+Reviewed sibling repository `main` branches and READMEs:
+
+- [CPMS React README](https://github.com/giridharreddy-dev/campus-placement-management-system/blob/main/CPMS-React/README.md): removed the outdated claim that automatic academic eligibility enforcement was unimplemented; `main` enforces CGPA and academic branch criteria on both client views (`workspace/eligibility.js`) and server application submission (`POST /api/applications` returning `403`, with Angular parity).
+- [AlgoTrace README](https://github.com/giridharreddy-dev/algotrace/blob/main/README.md): updated the live-directory count from 32 to **36 algorithms** (8 searches, 14 sorts, 10 array/DP techniques, and 4 AI grid search algorithms: `A*`, Greedy Best-First, Hill Climbing, and BFS).
+- [Endless Runner 3D README](https://github.com/giridharreddy-dev/endless-runner-3d/blob/main/README.md): added the Unity 2018.4.36f1 WebGL game (`https://giridharreddy-dev.itch.io/endless-runner-3d`) to `liveApps` (`/links/`) with explicit keyboard/touch and itch.io static WebGL hosting boundaries.

@@ -3,17 +3,26 @@ import {
   profile,
   projects,
   skillGroups,
+  normalizePath,
   projectPath,
   resolveProject,
   liveApps,
 } from './data/site.js';
 import { Icon } from './components/Icon.jsx';
 
-function External({ href, children, className = '', ...rest }) {
+function External({ href, children, className = '', 'aria-label': ariaLabel, ...rest }) {
+  const label = ariaLabel ? `${ariaLabel} (opens in a new tab)` : undefined;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      aria-label={label}
+      {...rest}
+    >
       {children}
-      <span className="sr-only"> (opens in a new tab)</span>
+      {!ariaLabel && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   );
 }
@@ -33,37 +42,57 @@ function SocialLinks() {
   );
 }
 
-function Header({ home }) {
-  const [menu, setMenu] = useState(false),
-    [theme, setTheme] = useState('dark');
+function Header({ home, livePage }) {
+  const [menu, setMenu] = useState(false);
+  const [theme, setTheme] = useState('dark');
+  const headerRef = useRef(null);
+  const menuToggleRef = useRef(null);
+
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme || 'dark');
   }, []);
+
   useEffect(() => {
-    const close = (e) => {
-      if (e.key === 'Escape') setMenu(false);
+    if (!menu) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return;
+      const focusInside = headerRef.current?.contains(document.activeElement);
+      setMenu(false);
+      if (focusInside) menuToggleRef.current?.focus();
     };
-    document.addEventListener('keydown', close);
-    return () => document.removeEventListener('keydown', close);
-  }, []);
+    const onPointerDown = (e) => {
+      if (!headerRef.current?.contains(e.target)) setMenu(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [menu]);
+
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
     document.documentElement.dataset.theme = next;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', next === 'light' ? '#f7f9fc' : '#0c1017');
     try {
       localStorage.setItem('portfolio-theme', next);
     } catch {}
   }
+
   const links = [
     ['Projects', 'projects'],
     ['About', 'about'],
     ['Skills', 'skills'],
   ];
   return (
-    <header className="header">
+    <header className="header" ref={headerRef}>
       <div className="container header-inner">
         <a href="/" className="brand" aria-label={`${profile.shortName} home`}>
-          <span className="brand-symbol">
+          <span className="brand-symbol" aria-hidden="true">
             gr<span>.</span>
           </span>
           <span>{profile.shortName}</span>
@@ -78,7 +107,11 @@ function Header({ home }) {
               {label}
             </a>
           ))}
-          <a href="/links/" onClick={() => setMenu(false)}>
+          <a
+            href="/links/"
+            aria-current={livePage ? 'page' : undefined}
+            onClick={() => setMenu(false)}
+          >
             Live apps
           </a>
           <a
@@ -91,6 +124,7 @@ function Header({ home }) {
         </nav>
         <div className="header-controls">
           <button
+            type="button"
             className="icon-button theme-toggle"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -99,6 +133,8 @@ function Header({ home }) {
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
           <button
+            ref={menuToggleRef}
+            type="button"
             className="icon-button menu-toggle"
             onClick={() => setMenu(!menu)}
             aria-expanded={menu}
@@ -112,7 +148,7 @@ function Header({ home }) {
     </header>
   );
 }
-function SectionTitle({ number, kicker, title, description }) {
+function SectionTitle({ number, kicker, title, description, titleId }) {
   return (
     <div className="section-heading">
       <div>
@@ -120,7 +156,7 @@ function SectionTitle({ number, kicker, title, description }) {
           <span>{number}</span>
           {kicker}
         </p>
-        <h2>{title}</h2>
+        <h2 id={titleId}>{title}</h2>
       </div>
       {description && <p>{description}</p>}
     </div>
@@ -137,11 +173,12 @@ function Chips({ items }) {
 }
 
 function Hero() {
+  const featured = projects[0];
   return (
     <section className="hero container" aria-labelledby="hero-heading">
       <div className="hero-main">
         <p className="eyebrow hero-eyebrow">
-          <span className="status-dot" /> STUDENT DEVELOPER · JNTU ANANTAPUR
+          <span className="status-dot" aria-hidden="true" /> STUDENT DEVELOPER · JNTU ANANTAPUR
         </p>
         <p className="hello">Hi, I’m Giridhar.</p>
         <h1 id="hero-heading">
@@ -167,22 +204,23 @@ function Hero() {
         </div>
         <div className="hero-footer">
           <SocialLinks />
-          <span className="hero-divider" />
+          <span className="hero-divider" aria-hidden="true" />
           <span>Full stack development & core CS</span>
         </div>
       </div>
       <aside className="hero-aside" aria-label="Featured project">
         <div className="feature-topline">
           <span className="micro-label">ON MY WORKBENCH</span>
-          <span className="feature-dot" />
+          <span className="feature-dot" aria-hidden="true" />
         </div>
         <div className="hero-project-image">
           <img
-            src="/projects/cpms.jpg"
-            width="1265"
-            height="713"
+            src={featured.image}
+            width={featured.imageWidth}
+            height={featured.imageHeight}
             alt="CPMS student sample workspace"
             fetchPriority="high"
+            decoding="async"
           />
         </div>
         <div className="feature-info">
@@ -194,21 +232,25 @@ function Hero() {
               Management System
             </h2>
           </div>
-          <a href="/projects/cpms/" className="circle-link" aria-label="Read the CPMS case study">
+          <a
+            href={projectPath(featured)}
+            className="circle-link"
+            aria-label="Read the CPMS case study"
+          >
             <Icon name="external" />
           </a>
         </div>
         <div className="feature-bottom">
           <span>React</span>
-          <i />
+          <i aria-hidden="true" />
           <span>Node.js</span>
-          <i />
+          <i aria-hidden="true" />
           <span>MySQL</span>
         </div>
         <p className="feature-caption">Actual interface · sample workspace</p>
       </aside>
       <a className="scroll-cue" href="#projects">
-        <span className="scroll-line" /> SELECTED WORK BELOW <Icon name="down" />
+        <span className="scroll-line" aria-hidden="true" /> SELECTED WORK BELOW <Icon name="down" />
       </a>
     </section>
   );
@@ -226,11 +268,12 @@ function ProjectCard({ project }) {
           <img
             src={project.image}
             alt={project.imageAlt}
-            width="1200"
-            height="720"
+            width={project.imageWidth}
+            height={project.imageHeight}
             loading="lazy"
+            decoding="async"
           />
-          <span className="image-open">
+          <span className="image-open" aria-hidden="true">
             <Icon name="external" />
           </span>
         </div>
@@ -271,18 +314,20 @@ function SelectedProjects() {
       <SectionTitle
         number="01"
         kicker="SELECTED PROJECTS"
+        titleId="projects-heading"
         title={
-          <span id="projects-heading">
+          <>
             Built to understand.
             <br />
             <span className="muted-heading">Made to work.</span>
-          </span>
+          </>
         }
         description="Selected academic projects. Different problems, different tools, and something learned from each."
       />
       <div className="project-filter" role="group" aria-label="Filter projects">
         {['All projects', ...new Set(projects.map((project) => project.category))].map((item) => (
           <button
+            type="button"
             key={item}
             onClick={() => setFilter(item)}
             aria-pressed={filter === item}
@@ -293,7 +338,7 @@ function SelectedProjects() {
           </button>
         ))}
       </div>
-      <p className="sr-only" role="status">
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         Showing {shown.length} {shown.length === 1 ? 'project' : 'projects'}
       </p>
       <div className={`projects-grid ${filter === 'All projects' ? 'all-projects' : ''}`}>
@@ -313,13 +358,13 @@ function SelectedProjects() {
 
 function About() {
   return (
-    <section className="about-section" id="about">
+    <section className="about-section" id="about" aria-labelledby="about-heading">
       <div className="container about-grid">
         <div className="about-main">
           <p className="eyebrow">
             <span>02</span>ABOUT ME
           </p>
-          <h2>
+          <h2 id="about-heading">
             Curious about the interface.
             <br />
             <span className="muted-heading">Interested in the system.</span>
@@ -350,7 +395,7 @@ function About() {
             <h3>{profile.education}</h3>
             <p>{profile.university}</p>
             <span className="note-status">
-              <span className="status-dot" />
+              <span className="status-dot" aria-hidden="true" />
               Currently studying
             </span>
           </div>
@@ -372,10 +417,11 @@ function About() {
 }
 function Skills() {
   return (
-    <section className="section container" id="skills">
+    <section className="section container" id="skills" aria-labelledby="skills-heading">
       <SectionTitle
         number="03"
         kicker="SKILLS & TOOLS"
+        titleId="skills-heading"
         title={
           <>
             The stack behind
@@ -430,13 +476,13 @@ function Contact() {
     timer.current = setTimeout(() => setCopyState('idle'), 5000);
   }
   return (
-    <section className="contact-section container" id="contact">
+    <section className="contact-section container" id="contact" aria-labelledby="contact-heading">
       <div className="contact-panel">
         <div>
           <p className="eyebrow">
             <span>04</span>CONTACT
           </p>
-          <h2>
+          <h2 id="contact-heading">
             Have something
             <br />
             <span>in mind?</span>
@@ -455,11 +501,11 @@ function Contact() {
           <a className="button button-primary" href={`mailto:${profile.email}`}>
             Send an email <Icon name="mail" />
           </a>
-          <button className="copy-button" onClick={copyEmail}>
+          <button type="button" className="copy-button" onClick={copyEmail}>
             <Icon name={copyState === 'copied' ? 'check' : 'copy'} />
             {copyState === 'copied' ? 'Email copied' : 'Copy email address'}
           </button>
-          <p className="copy-status" role="status">
+          <p className="copy-status" role="status" aria-live="polite" aria-atomic="true">
             {copyState === 'manual'
               ? 'Copy is unavailable here. Select the email address to copy it.'
               : copyState === 'copied'
@@ -494,7 +540,9 @@ function Footer() {
         <p>Student developer. Always a work in progress.</p>
       </div>
       <div className="footer-right">
-        <span>Built with React · {new Date().getFullYear()}</span>
+        <span>
+          Built with React · <span suppressHydrationWarning>{new Date().getFullYear()}</span>
+        </span>
         <a href="#main">
           Back to top
           <Icon name="down" />
@@ -507,7 +555,7 @@ function Footer() {
 function ProjectPage({ project }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
-    <main id="main" className="case-page">
+    <main id="main" className="case-page" tabIndex={-1}>
       <div className="container">
         <a className="back-link" href="/#projects">
           <Icon name="arrow" />
@@ -541,7 +589,13 @@ function ProjectPage({ project }) {
           </div>
         </div>
         <figure className={`case-figure figure-${project.slug}`}>
-          <img src={project.image} alt={project.imageAlt} width="1200" height="720" />
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            width={project.imageWidth}
+            height={project.imageHeight}
+            decoding="async"
+          />
           <figcaption>{project.imageCaption}</figcaption>
         </figure>
         <div className="case-content">
@@ -556,15 +610,15 @@ function ProjectPage({ project }) {
           </aside>
           <div className="case-prose">
             {project.contribution && (
-              <section id="my-role">
+              <section id="my-role" aria-labelledby="my-role-heading">
                 <p className="eyebrow">OWNERSHIP & DEVELOPMENT APPROACH</p>
-                <h2>My role</h2>
+                <h2 id="my-role-heading">My role</h2>
                 <p>{project.contribution}</p>
               </section>
             )}
-            <section id="overview">
+            <section id="overview" aria-labelledby="overview-heading">
               <p className="eyebrow">THE PROBLEM & IMPLEMENTATION</p>
-              <h2>Overview</h2>
+              <h2 id="overview-heading">Overview</h2>
               <p>{project.overview}</p>
               <p>{project.implementation}</p>
               <h3>Core workflows</h3>
@@ -574,9 +628,9 @@ function ProjectPage({ project }) {
                 ))}
               </ul>
             </section>
-            <section id="architecture">
+            <section id="architecture" aria-labelledby="architecture-heading">
               <p className="eyebrow">HOW THE PIECES CONNECT</p>
-              <h2>Architecture</h2>
+              <h2 id="architecture-heading">Architecture</h2>
               <div className="architecture-steps">
                 {project.architecture.map((step, i) => (
                   <React.Fragment key={step.title}>
@@ -591,9 +645,9 @@ function ProjectPage({ project }) {
               </div>
               <Chips items={project.concepts} />
             </section>
-            <section id="decisions">
+            <section id="decisions" aria-labelledby="decisions-heading">
               <p className="eyebrow">UNDER THE HOOD</p>
-              <h2>Technical decisions</h2>
+              <h2 id="decisions-heading">Technical decisions</h2>
               {project.decisions.map((d, i) => (
                 <article className="decision" key={d.title}>
                   <span>0{i + 1}</span>
@@ -604,16 +658,16 @@ function ProjectPage({ project }) {
                 </article>
               ))}
             </section>
-            <section id="scope">
+            <section id="scope" aria-labelledby="scope-heading">
               <p className="eyebrow">WHAT THIS PROJECT CLAIMS</p>
-              <h2>Scope & limitations</h2>
+              <h2 id="scope-heading">Scope & limitations</h2>
               <div className="scope-note">
                 <p>{project.limitations}</p>
               </div>
             </section>
-            <section id="run">
+            <section id="run" aria-labelledby="run-heading">
               <p className="eyebrow">TAKE A CLOSER LOOK</p>
-              <h2>Explore the project</h2>
+              <h2 id="run-heading">Explore the project</h2>
               <ol>
                 {project.setup.map((s) => (
                   <li key={s}>{s}</li>
@@ -650,7 +704,7 @@ function ProjectPage({ project }) {
 }
 function LiveAppsPage() {
   return (
-    <main id="main" className="live-page container">
+    <main id="main" className="live-page container" tabIndex={-1}>
       <a className="back-link" href="/">
         <Icon name="arrow" />
         Back to the portfolio
@@ -674,7 +728,9 @@ function LiveAppsPage() {
           <article className="live-card" key={app.name}>
             <div className="live-card-top">
               <span className="micro-label">{app.category}</span>
-              <span className="live-number">{String(index + 1).padStart(2, '0')}</span>
+              <span className="live-number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
             </div>
             <h2>{app.name}</h2>
             <p className="live-description">{app.description}</p>
@@ -716,7 +772,7 @@ function LiveAppsPage() {
 }
 function NotFound() {
   return (
-    <main id="main" className="not-found container">
+    <main id="main" className="not-found container" tabIndex={-1}>
       <p className="eyebrow">404 / PAGE NOT FOUND</p>
       <h1>
         This page took
@@ -731,17 +787,18 @@ function NotFound() {
   );
 }
 export function App({ path = '/' }) {
-  const home = path === '/' || path === '/index.html';
-  const project = resolveProject(path);
-  const livePage = path === '/links/' || path === '/links/index.html' || path === '/links';
+  const normalized = normalizePath(path);
+  const home = normalized === '/';
+  const livePage = normalized === '/links';
+  const project = resolveProject(normalized);
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header home={home} />
+      <Header home={home} livePage={livePage} />
       {home ? (
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <Hero />
           <SelectedProjects />
           <About />

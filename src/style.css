@@ -63,6 +63,9 @@ a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 5px;
 }
+main:focus {
+  outline: none;
+}
 img {
   display: block;
   max-width: 100%;
@@ -977,12 +980,17 @@ h2 {
   left: 18px;
   top: -80px;
   padding: 15px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
   background: var(--accent-solid);
   color: var(--button-text);
   z-index: 100;
 }
 .skip-link:focus {
   top: 12px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 .sr-only {
   position: absolute;
@@ -992,6 +1000,7 @@ h2 {
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }

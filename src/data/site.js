@@ -26,6 +26,8 @@ export const projects = [
     source: `${profile.github}/campus-placement-management-system/tree/main/CPMS-React`,
     demo: 'https://giridharreddy-dev.github.io/campus-placement-management-system/',
     image: '/projects/cpms.jpg',
+    imageWidth: 1265,
+    imageHeight: 712,
     imageAlt:
       'Real CPMS browser-only sample workspace, with student navigation, opportunities, and application summaries.',
     imageCaption: 'Actual sample workspace · fictional accounts and opportunities',
@@ -35,6 +37,7 @@ export const projects = [
       'The React implementation uses an Express API and MySQL for authenticated workflows. A separate sample workspace runs with localStorage data. Its standalone browser edition is hosted on GitHub Pages, so visitors can explore it without setting up the API or database.',
     features: [
       'Student opportunity discovery, application tracking, and interview schedules',
+      'CGPA and branch eligibility checks on both client views and API submissions',
       'Recruiter candidate review, selection stages, and interview management',
       'Administrator company and placement activity views',
       'Notifications, CSV exports, and calendar downloads',
@@ -63,7 +66,7 @@ export const projects = [
       },
     ],
     limitations:
-      'Academic demonstration, not a production placement service. The hosted sample workspace uses browser storage and sends no real applications. The Express API and MySQL database are not deployed with this demo. Automatic academic eligibility enforcement is not implemented.',
+      'Academic demonstration, not a production placement service. The hosted sample workspace uses browser storage and sends no real applications. The Express API and MySQL database are not deployed with this demo.',
     setup: [
       'Try the hosted browser demo for sample student, recruiter, and placement-officer workflows.',
       'For the authenticated portal, open the React folder in the repository.',
@@ -89,6 +92,8 @@ export const projects = [
     source: `${profile.github}/SmartGovAI-2026`,
     demo: 'https://smartgovai-2026.onrender.com/',
     image: '/projects/smartgov.jpg',
+    imageWidth: 1425,
+    imageHeight: 885,
     imageAlt:
       'Actual hosted SmartGovAI Telugu interface with language controls, scheme search, and health-scheme cards.',
     imageCaption: 'Actual Telugu interface · hosted SmartGovAI application (SmartGov Health)',
@@ -155,6 +160,8 @@ export const projects = [
     stack: ['Java', 'RMI', 'Networking', 'File I/O'],
     source: `${profile.github}/remoteFS`,
     image: '/projects/remotefs.svg',
+    imageWidth: 1200,
+    imageHeight: 720,
     imageAlt:
       'Java client communicating through an RMI registry and remote interface to a file server and storage.',
     imageCaption: 'Architecture illustration · based on the published Java CLI project',
@@ -226,11 +233,19 @@ export const skillGroups = [
     href: '/projects/remotefs/',
   },
 ];
+export function normalizePath(path = '/') {
+  const clean = String(path)
+    .split(/[?#]/)[0]
+    .replace(/\/index\.html$/, '')
+    .replace(/\/+$/, '');
+  return clean || '/';
+}
 export function projectPath(project) {
   return `/projects/${project.slug}/`;
 }
 export function resolveProject(path) {
-  return projects.find((project) => path.replace(/\/$/, '') === `/projects/${project.slug}`);
+  const normalized = normalizePath(path);
+  return projects.find((project) => normalized === `/projects/${project.slug}`);
 }
 
 // Live destinations and their actual hosting boundaries. Keep source-only work separate.
@@ -281,8 +296,8 @@ export const liveApps = [
     name: 'AlgoTrace',
     category: 'Python · interactive algorithm lab',
     description:
-      'Step through 32 algorithms, predict decisions, and compare sorting operations on the same input.',
-    note: 'Runs the original Python code in a WebAssembly worker. The first run downloads the Python runtime.',
+      'Step through 36 algorithms across search, sorting, arrays/DP, and 2D AI grid search, predict decisions, and compare sorting operations.',
+    note: 'Runs the original Python code in a WebAssembly worker. The first run downloads the self-hosted Python runtime.',
     url: 'https://giridharreddy-dev.github.io/algotrace/',
     source: `${profile.github}/algotrace`,
     stack: ['Python', 'WebAssembly', 'GitHub Pages'],
@@ -306,5 +321,15 @@ export const liveApps = [
     url: 'https://giridharreddy-dev.github.io/crushcache/',
     source: `${profile.github}/crushcache`,
     stack: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    name: 'Endless Runner 3D',
+    category: 'Unity · WebGL game',
+    description:
+      'A 3-lane 3D endless runner with lane switching, jumping, rolling, coin collection, and obstacle spawning.',
+    note: 'Built with Unity 2018.4.36f1 for keyboard and touch controls. Hosted as a static WebGL build on itch.io.',
+    url: 'https://giridharreddy-dev.itch.io/endless-runner-3d',
+    source: `${profile.github}/endless-runner-3d`,
+    stack: ['Unity', 'C#', 'WebGL'],
   },
 ];

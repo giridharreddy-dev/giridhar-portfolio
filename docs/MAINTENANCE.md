@@ -5,7 +5,7 @@
 1. Edit `src/data/site.js`.
 2. Check factual statements against your implementation and its README.
 3. Add or replace project images in `public/projects/`. Use images that show sample data when publishing.
-4. Run `npm run format`, `npm run build`, and `npm run check`.
+4. Run `npm run format`, `npm run build`, `npm run check`, and `npm test`.
 5. Start `npm run preview`. Review the home page and changed case studies on a narrow phone and a desktop.
 6. Push the reviewed source to the private GitHub repository.
 7. Publish the matching build through the existing Sites project. GitHub CI does not deploy automatically.
@@ -43,6 +43,13 @@ After an update, rerun formatting, build/link checks, and browser review. Keep N
 Git records the source history. Before a large redesign, create a branch or tag. Restore a known good revision, build it, and publish that revision through Sites if needed. Do not rewrite repository history as a routine rollback method.
 
 The local `.openai/hosting.json` identifies the existing Site. Preserve its ID when updating that Site. It is configuration, not a credential. Never commit temporary write tokens or authentication headers.
+
+The output is also portable to any static host that serves directory `index.html` files. Each prerendered HTML document includes a `<meta http-equiv="Content-Security-Policy">` tag (`default-src 'self'`, `script-src 'self'`, `style-src 'self'`, `img-src 'self'`, `font-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`) and `<meta name="referrer" content="strict-origin-when-cross-origin">`. Because `<meta>` CSP tags cannot enforce `frame-ancestors`, configure complementary HTTP response headers at your CDN or static host where supported:
+
+- `X-Frame-Options: DENY` (and `frame-ancestors 'none'` in an HTTP `Content-Security-Policy` header)
+- `X-Content-Type-Options: nosniff`
+- `Permissions-Policy: geolocation=(), microphone=(), camera=()`
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` (on HTTPS custom domains)
 
 ## Live-app directory
 

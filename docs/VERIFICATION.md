@@ -37,3 +37,12 @@ No Lighthouse performance score, search-engine ranking, screen-reader certificat
 - SmartGovAI v2's supplied AI Studio URL opens its Telugu interface. The directory attributes Google AI Studio to the user's confirmation and labels the GitHub code as a related repository, without claiming it matches the hosted build.
 
 - The new directory was checked at desktop size and 390/320 CSS pixels, including phone navigation and light/dark themes. No horizontal overflow or React console errors were found in those checks.
+
+## Production-readiness verification — 16 December 2026
+
+- `npm ci --ignore-scripts`: installed lockfile dependencies cleanly with 0 vulnerabilities.
+- `npm run format:check`: passed across all repository files.
+- `npm run build`: built client and SSR bundles, prerendered 6 HTML pages with strict CSP meta tags, OG/Twitter tags, `robots.txt`, and `sitemap.xml`, and removed `.prerender/`.
+- `npm run check`: passed across 6 prerendered pages, 130 internal links/assets, CSP, accessibility invariants, metadata, anchors, fonts, `inter-license.txt`, and unique project/live-app identifiers.
+- `npm test`: passed `9/9` tests across 3 suites in `tests/portfolio.test.mjs`.
+- Note: Interactive browser re-testing was not re-executed in this CLI pass; the 28 October 2026 browser checks remain historical prior evidence.

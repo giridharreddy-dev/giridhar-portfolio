@@ -16,6 +16,7 @@ Open the local URL printed by Vite. For the real production output:
 ```powershell
 npm run build
 npm run check
+npm test
 npm run preview
 ```
 
@@ -42,8 +43,9 @@ src/App.jsx              Pages and interface behavior
 src/components/Icon.jsx  Small SVG icon set
 src/style.css            Theme tokens and responsive styles
 src/entry-server.jsx     Build-time React rendering
-scripts/build.mjs        Client build, HTML generation, metadata, sitemap
-scripts/check.mjs        Page, link, anchor, and asset checks
+scripts/build.mjs        Client build, HTML generation, CSP, metadata, sitemap
+scripts/check.mjs        Page, link, anchor, CSP, a11y, and asset checks
+tests/portfolio.test.mjs Unit and prerendered output tests
 public/projects/         Project imagery
 public/theme.js          Small theme initializer, runs before paint
 .github/workflows/ci.yml Build and formatting checks on pushes and PRs
@@ -59,7 +61,7 @@ public/theme.js          Small theme initializer, runs before paint
 - `/projects/remotefs/`
 - `/404.html`
 
-Each page has a unique title, description, canonical URL, and social preview metadata. `robots.txt` and `sitemap.xml` are generated from the configured origin. Fonts are self-hosted; there are no Google Fonts requests, analytics, trackers, or third-party form processors. The only saved visitor preference is the theme in localStorage.
+Each page has a unique title, description, canonical URL, strict Content Security Policy meta tag, referrer policy, and social preview metadata. `robots.txt` and `sitemap.xml` are generated from the configured origin. Fonts are self-hosted; there are no Google Fonts requests, analytics, trackers, or third-party form processors. The only saved visitor preference is the theme in localStorage.
 
 ## Validation
 
@@ -67,9 +69,10 @@ Each page has a unique title, description, canonical URL, and social preview met
 npm run format:check
 npm run build
 npm run check
+npm test
 ```
 
-The checker verifies prerendered content, a single H1, unique element IDs, canonical metadata, internal links and anchors, font assets, and project identifiers. GitHub Actions runs these checks on Node.js 24. Browser interaction and responsive visual review remain part of publishing.
+The checker and test suite verify prerendered content, a single H1, non-skipped heading hierarchy, unique element IDs, skip links and landmarks, explicit button types and external link `rel` attributes, CSP and referrer metadata, canonical metadata, internal links and anchors, font assets, and project identifiers. GitHub Actions runs these checks on Node.js 24 (`npm ci --ignore-scripts`). Browser interaction and responsive visual review remain part of publishing.
 
 ## Hosting and source privacy
 
