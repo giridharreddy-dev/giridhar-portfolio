@@ -94,7 +94,7 @@ describe('prerendered production bundle', () => {
   });
 
   test('every prerendered page includes strict CSP, single h1, and accessible controls', async () => {
-    const routes = ['/', '/links/', ...projects.map(projectPath), '/404.html'];
+    const routes = ['/', '/links/', '/resume/', ...projects.map(projectPath), '/404.html'];
     for (const route of routes) {
       const file = route.endsWith('.html') ? `dist${route}` : `dist${route}index.html`;
       const html = await readFile(file, 'utf8');
@@ -124,9 +124,22 @@ describe('prerendered production bundle', () => {
 
     const linksHtml = await readFile('dist/links/index.html', 'utf8');
     assert(linksHtml.includes('aria-current="page"'), 'Live apps link marks current page');
+    assert(
+      linksHtml.includes('Project Archive'),
+      'Links page includes Brittany Chiang style archive table',
+    );
     assert(linksHtml.includes('36 algorithms'), 'Live apps lists 36 algorithms for AlgoTrace');
     assert(linksHtml.includes('Endless Runner 3D'), 'Live apps includes Endless Runner 3D');
     assert(linksHtml.includes('https://giridharreddy-dev.itch.io/endless-runner-3d'));
+
+    const algoHtml = await readFile('dist/projects/algotrace/index.html', 'utf8');
+    assert(algoHtml.includes('width="1024" height="575"'), 'AlgoTrace image dimensions present');
+    assert(algoHtml.includes('36 algorithms'), 'AlgoTrace case study covers 36 algorithms');
+
+    const resumeHtml = await readFile('dist/resume/index.html', 'utf8');
+    assert(resumeHtml.includes('aria-current="page"'), 'Resume nav link marks current page');
+    assert(resumeHtml.includes('Print / Save PDF'), 'Resume print action rendered');
+    assert(resumeHtml.includes('JNTU Anantapur'), 'Resume displays university details');
   });
 
   test('CPMS case study omits stale eligibility limitation and documents eligibility checks', async () => {
@@ -142,6 +155,7 @@ describe('prerendered production bundle', () => {
     assert(!sitemap.includes('/404.html'));
     assert(sitemap.includes(`<loc>${profile.origin}/</loc>`));
     assert(sitemap.includes(`<loc>${profile.origin}/links/</loc>`));
+    assert(sitemap.includes(`<loc>${profile.origin}/resume/</loc>`));
     for (const project of projects) {
       assert(sitemap.includes(`<loc>${profile.origin}${projectPath(project)}</loc>`));
     }

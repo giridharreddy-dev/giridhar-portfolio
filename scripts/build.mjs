@@ -39,6 +39,12 @@ export function getRoutes(projectList, siteProfile, toProjectPath = (p) => `/pro
       description:
         'Try CPMS, both SmartGovAI versions, AlgoTrace, Endless Runner 3D, and browser utilities. Explore live applications with clear hosting and data boundaries.',
     },
+    {
+      route: '/resume/',
+      title: `Academic Resume — ${siteProfile.name}`,
+      description:
+        'Printable academic resume for Giridhar Reddy Challa covering B.Tech CSE education at JNTU Anantapur, selected engineering projects, and technical stack.',
+    },
     ...projectList.map((project) => ({
       route: toProjectPath(project),
       title: `${project.name} — ${siteProfile.shortName}`,

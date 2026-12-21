@@ -6,5 +6,5 @@
   } catch (_) {}
   document.documentElement.dataset.theme = theme;
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f9fc' : '#0c1017');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0f172a');
 })();

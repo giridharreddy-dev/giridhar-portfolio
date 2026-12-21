@@ -1,6 +1,6 @@
 # Giridhar Reddy Challa — Portfolio
 
-A personal developer portfolio built with **React and Vite**. Production routes are prerendered to static HTML (`/` , `/links/`, `/projects/cpms/`, `/projects/smartgov/`, `/projects/remotefs/`, `/404.html`) and hydrated by React with strict CSP metadata, self-hosted fonts, and persistent light/dark themes.
+A personal developer portfolio built with **React and Vite**. Production routes are prerendered to static HTML (`/`, `/links/`, `/resume/`, `/projects/cpms/`, `/projects/smartgov/`, `/projects/remotefs/`, `/projects/algotrace/`, `/404.html`) and hydrated by React with strict CSP metadata, self-hosted fonts, and persistent light/dark themes.
 
 ## Quick Start (Windows / Node.js 24)
 

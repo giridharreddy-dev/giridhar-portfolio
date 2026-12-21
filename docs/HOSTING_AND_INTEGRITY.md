@@ -24,6 +24,7 @@ The checker (`scripts/check.mjs`) and test suite (`tests/portfolio.test.mjs`) ve
 Project descriptions are grounded directly in the owner's GitHub profile and repository READMEs without claiming employment, production adoption, or synthetic metrics:
 
 - **CPMS:** Imagery shows the browser-only local `/demo` sample workspace with fictional accounts; the authenticated Express/MySQL mode runs separately.
-- **SmartGovAI:** Case-study imagery captures the live Render application (`https://smartgovai-2026.onrender.com/`); Google AI Studio (`SmaerGovAI-v2`) is listed separately in `/links/`.
+- **SmartGovAI:** Case-study imagery captures the live Render application (`https://smartgovai-2026.onrender.com/`) in English-default mode with Telugu and Hindi language switchers; Google AI Studio (`SmaerGovAI-v2`) is listed separately in `/links/`.
 - **RemoteFS:** Uses an original architecture diagram reflecting the Java RMI CLI implementation.
+- **AlgoTrace:** Case-study imagery captures the live 36-algorithm GitHub Pages WebAssembly lab (`https://giridharreddy-dev.github.io/algotrace/`).
 - **Font License:** Preserved in `public/inter-license.txt`.

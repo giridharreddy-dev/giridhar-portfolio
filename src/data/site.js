@@ -84,28 +84,28 @@ export const projects = [
     role: 'Primary developer',
     developmentApproach: 'AI-assisted implementation',
     contribution:
-      'I implemented the application using AI coding tools throughout development. My work covered the Telugu/English interface, Flask backend, offline/PWA support, Gemini integration, and the testing workflow.',
-    tagline: 'Information that starts with accessibility.',
+      'I implemented the application using AI coding tools throughout development. My work covered the trilingual interface (English, Telugu, and Hindi), Flask blueprints, offline/PWA support, analytics modals, Gemini integration, and pytest suite.',
+    tagline: 'Healthcare access without language barriers.',
     summary:
-      'A Telugu-first welfare-scheme discovery prototype with offline browsing and optional online AI assistance.',
-    stack: ['Python', 'Flask', 'JavaScript', 'SQLite', 'PWA'],
+      'An English-default trilingual (English, Telugu, Hindi) welfare-scheme discovery platform built with Python/Flask, Recharts analytics, Leaflet facility lookup, Edge-TTS audio, and PWA offline caching.',
+    stack: ['Python', 'Flask', 'SQLite', 'PWA', 'Leaflet'],
     source: `${profile.github}/SmartGovAI-2026`,
     demo: 'https://smartgovai-2026.onrender.com/',
     image: '/projects/smartgov.jpg',
     imageWidth: 1425,
     imageHeight: 885,
     imageAlt:
-      'Actual hosted SmartGovAI Telugu interface with language controls, scheme search, and health-scheme cards.',
-    imageCaption: 'Actual Telugu interface · hosted SmartGovAI application (SmartGov Health)',
+      'Live SmartGovAI-2026 web portal in English default mode with Telugu and Hindi language switchers, emergency helpline bar, and quick scheme filters.',
+    imageCaption: 'Live Render deployment · English-default portal with Telugu and Hindi support',
     overview:
-      'Scheme information can be difficult to navigate when language, connectivity, and digital familiarity become barriers. SmartGovAI explores a Telugu-first interface with an offline catalogue and optional assistance for online questions.',
+      'Government health scheme guidance becomes difficult to navigate when language, connectivity, and digital familiarity create barriers. SmartGovAI-2026 pairs an accessible trilingual scheme catalog (133 schemes) and 1,485-facility directory with offline caching and optional AI assistance.',
     implementation:
-      'The client uses HTML, CSS, JavaScript, a service worker, and localStorage. Python and Flask provide backend functionality, with SQLite for feedback and prototype analytics. Gemini-dependent features require an internet connection.',
+      'Modular Flask blueprints serve JSON/SQLite scheme endpoints, Leaflet maps, printable A4 briefings, and Microsoft Edge-TTS neural voices (English, Telugu, Hindi). A network-first service worker keeps the core portal resilient offline while Gemini chat and PDF simplification enhance online sessions.',
     features: [
-      'Telugu-first interface with an English toggle',
-      'Offline scheme catalogue, checklists, and pre-cached audio',
-      'Local facility lookup with distance calculations',
-      'Optional online question answering and PDF simplification',
+      'English-default portal with instant Telugu and Hindi interface and scheme localization',
+      'Recharts scheme analytics, side-by-side comparisons, and 6-slide guided workflows',
+      'Leaflet health facility lookup across 1,485 clinics and hospitals plus 108/104/102 helplines',
+      'Edge-TTS audio synthesis, printable A4 PDF briefings, and optional Gemini QA/PDF simplifier',
     ],
     architecture: [
       {
@@ -208,29 +208,163 @@ export const projects = [
       'Failure and reconnection',
     ],
   },
+  {
+    slug: 'algotrace',
+    category: 'Algorithms',
+    index: '04',
+    name: 'AlgoTrace',
+    shortName: 'AlgoTrace',
+    tagline: 'See why code works.',
+    summary:
+      'An interactive Python and Pyodide WebAssembly algorithm lab tracing 36 search, sorting, array/DP, and 2D AI pathfinding algorithms.',
+    stack: ['Python', 'Pyodide Wasm', 'JavaScript', 'Algorithms'],
+    source: `${profile.github}/algotrace`,
+    demo: 'https://giridharreddy-dev.github.io/algotrace/',
+    image: '/projects/algotrace.jpg',
+    imageWidth: 1024,
+    imageHeight: 575,
+    imageAlt:
+      'Live AlgoTrace browser lab showing 36 algorithms, Bubble sort bar visualization, operation counters, and experiment setup.',
+    imageCaption: 'Live GitHub Pages workspace · Python tracers running in WebAssembly',
+    overview:
+      'Algorithms make more sense when state transitions, comparisons, and writes are visible step by step. AlgoTrace lets learners step forward and backward through 36 algorithms—spanning 8 searches, 14 sorts, 10 array/DP techniques, and 4 AI grid searches (A*, Greedy Best-First, Hill Climbing, BFS).',
+    implementation:
+      'The same zero-dependency Python package runs locally via a standard-library HTTP server/CLI and compiles into a static browser edition powered by a self-hosted Pyodide WebAssembly worker with prediction prompts and side-by-side comparison mode.',
+    features: [
+      'Interactive step-by-step traces with live array bars, pointers, counters, and pseudocode',
+      'Prediction mode pausing before key decisions and side-by-side dual-sort synchronization',
+      'Interactive 2D terrain grid for painting walls/weights to inspect AI pathfinding heuristics',
+      '14-sort benchmark comparison plus JSON and Markdown run export across CLI and browser',
+    ],
+    architecture: [
+      {
+        title: 'Interface',
+        value: 'Interactive Lab',
+        detail: 'Controls, array charts, 2D grid, and step scrubber',
+      },
+      {
+        title: 'Runtime',
+        value: 'Pyodide / HTTP',
+        detail: 'Browser WebAssembly worker or local Python server',
+      },
+      {
+        title: 'Tracers',
+        value: '36 Algorithms',
+        detail: 'Deterministic Python event emitters and operation counters',
+      },
+    ],
+    decisions: [
+      {
+        title: 'Run one Python implementation across CLI and browser',
+        text: 'Executing the Python tracer modules inside Pyodide WebAssembly avoids drifting duplicate JavaScript re-implementations of the algorithms.',
+      },
+      {
+        title: 'Self-host WebAssembly runtime assets',
+        text: 'Bundling Pyodide directly in the repository Pages build eliminates flaky external CDN dependencies once cached by the browser.',
+      },
+      {
+        title: 'Track structural operations instead of wall-clock timers',
+        text: 'Counting deterministic comparisons, swaps, and writes lets students compare complexity meaningfully across devices.',
+      },
+    ],
+    limitations:
+      'Educational visualization environment with interactive array inputs capped for screen readability (up to 128 values); initial browser startup downloads the self-hosted Pyodide WebAssembly runtime.',
+    setup: [
+      'Open the live GitHub Pages lab to run any of the 36 algorithms directly in the browser.',
+      'For local execution (Python >=3.10), clone the repo and run `python -m algotrace serve`.',
+      'Run `python -m unittest discover -s tests -v` and `npm test` to verify core and learning modules.',
+    ],
+    concepts: [
+      'Algorithm visualization',
+      'WebAssembly workers',
+      'State machines',
+      'Operation counting',
+    ],
+  },
+];
+
+export const focusItems = [
+  {
+    period: 'PRESENT · B.TECH',
+    title: 'Computer Science & Engineering · JNTU Anantapur',
+    href: '/resume/',
+    subtitle: 'Core CS Foundations & GATE CSE Preparation',
+    summary:
+      'Studying undergraduate computer science with emphasis on Data Structures, Algorithms, Operating Systems, Computer Networks, and Database Management Systems alongside regular problem-solving practice.',
+    links: [
+      { label: 'LeetCode (ObscuraX86)', href: 'https://leetcode.com/u/ObscuraX86/' },
+      { label: 'Academic Resume', href: '/resume/', internal: true },
+    ],
+    tags: ['Data Structures', 'Algorithms', 'OS', 'DBMS', 'Networks', 'GATE CSE'],
+  },
+  {
+    period: 'FULL STACK WEB',
+    title: 'End-to-End Web Applications & API Hardening · CPMS',
+    href: '/projects/cpms/',
+    subtitle: 'React, Angular, Express 5 & MySQL / SQLite',
+    summary:
+      'Built role-based academic workflows connecting student applications, recruiter pipelines, and placement admin dashboards—enforcing API-side eligibility rules, strict CSP headers, CSRF guards, and separated browser demo state.',
+    links: [
+      {
+        label: 'Live Browser Demo',
+        href: 'https://giridharreddy-dev.github.io/campus-placement-management-system/',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/giridharreddy-dev/campus-placement-management-system',
+      },
+    ],
+    tags: ['React 19', 'Node.js', 'Express 5', 'MySQL', 'REST APIs', 'CSP / CSRF'],
+  },
+  {
+    period: 'CIVIC & AI SYSTEMS',
+    title: 'Offline-Resilient Multilingual Web Platforms · SmartGovAI-2026',
+    href: '/projects/smartgov/',
+    subtitle: 'Primary Developer (AI-Assisted Implementation)',
+    summary:
+      'Implemented modular Flask blueprints, English-default localization with instant Telugu & Hindi switching across 133 schemes and 1,485 facilities, network-first PWA caching, Edge-TTS neural voices, and 123 automated pytest checks deployed on Render.',
+    links: [
+      { label: 'Render Deployment', href: 'https://smartgovai-2026.onrender.com/' },
+      { label: 'GitHub', href: 'https://github.com/giridharreddy-dev/SmartGovAI-2026' },
+    ],
+    tags: ['Python', 'Flask', 'SQLite', 'PWA', 'Leaflet', 'Pytest'],
+  },
+  {
+    period: 'SYSTEMS & LABS',
+    title: 'WebAssembly Algorithm Lab & Networked Java · AlgoTrace & RemoteFS',
+    href: '/projects/algotrace/',
+    subtitle: 'Interactive Deterministic Tracers & Java RMI',
+    summary:
+      'Compiled a 36-algorithm Python tracer suite into a self-hosted Pyodide WebAssembly browser lab (`AlgoTrace`), and engineered a LAN-oriented Java RMI remote file server (`RemoteFS`) using `java.nio.file`, WatchService observers, and JEP 290 serialization filters.',
+    links: [
+      { label: 'AlgoTrace Lab', href: 'https://giridharreddy-dev.github.io/algotrace/' },
+      { label: 'RemoteFS Case Study', href: '/projects/remotefs/', internal: true },
+    ],
+    tags: ['Pyodide Wasm', 'Python 3.10+', 'Java RMI', 'WatchService', 'GitHub Actions'],
+  },
 ];
 
 export const skillGroups = [
   {
     title: 'Frontend',
     icon: 'layout',
-    items: ['React', 'JavaScript', 'HTML5', 'CSS3'],
-    proof: 'React interfaces in CPMS',
+    items: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Pyodide UI'],
+    proof: 'React & UI engineering in CPMS',
     href: '/projects/cpms/',
   },
   {
     title: 'Backend & databases',
     icon: 'database',
     items: ['Node.js', 'Express', 'MySQL', 'Python / Flask', 'SQLite'],
-    proof: 'APIs and persistence across projects',
-    href: '/projects/cpms/',
+    proof: 'APIs, auth & persistence in SmartGovAI',
+    href: '/projects/smartgov/',
   },
   {
-    title: 'Languages & foundations',
+    title: 'Languages & core CS',
     icon: 'code',
-    items: ['Python', 'Java', 'Data structures', 'Algorithms', 'Git', 'Java RMI'],
-    proof: 'Java networking in RemoteFS',
-    href: '/projects/remotefs/',
+    items: ['Python', 'Java', 'Algorithms & DSA', 'Operating systems', 'Java RMI', 'Git'],
+    proof: '36 algorithms traced in AlgoTrace',
+    href: '/projects/algotrace/',
   },
 ];
 export function normalizePath(path = '/') {
