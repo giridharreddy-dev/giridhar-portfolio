@@ -58,13 +58,31 @@ export function getRoutes(projectList, siteProfile, toProjectPath = (p) => `/pro
   ];
 }
 
-export function buildHead(page, siteProfile) {
+export function getBaseFromArgs(argv = process.argv.slice(2), env = process.env) {
+  const flag = argv.find((arg) => arg.startsWith('--base='));
+  const raw = flag ? flag.slice('--base='.length) : env.BASE_PATH || '/';
+  const trimmed = String(raw || '/').trim();
+  if (!trimmed || trimmed === '/') return '/';
+  return `/${trimmed.replace(/^\/+|\/+$/g, '')}/`;
+}
+
+export function applyBasePath(route = '/', base = '/') {
+  const raw = String(route || '/');
+  if (!raw || raw.startsWith('#') || /^(?:https?:|mailto:|data:)/.test(raw)) return raw;
+  const clean = raw.startsWith('/') ? raw : `/${raw}`;
+  if (base === '/') return clean;
+  const prefix = base.slice(0, -1);
+  if (clean === prefix || clean.startsWith(`${prefix}/`)) return clean;
+  return clean === '/' ? `${prefix}/` : `${prefix}${clean}`;
+}
+
+export function buildHead(page, siteProfile, base = '/') {
   assert(
     siteProfile.origin.startsWith('https://') && !siteProfile.origin.endsWith('/'),
     'profile.origin must be an HTTPS origin without a trailing slash',
   );
-  const canonical = `${siteProfile.origin}${page.route}`;
-  const socialImage = `${siteProfile.origin}/social-card.png`;
+  const canonical = `${siteProfile.origin}${applyBasePath(page.route, base)}`;
+  const socialImage = `${siteProfile.origin}${applyBasePath('/social-card.png', base)}`;
   const socialAlt = `${siteProfile.name} — Student Developer. React, Node.js, Python, Java, and databases.`;
   const robots = page.route === '/404.html' ? '<meta name="robots" content="noindex"/>' : '';
 
@@ -92,12 +110,12 @@ export function buildHead(page, siteProfile) {
   ].join('');
 }
 
-export async function buildSite() {
+export async function buildSite(base = getBaseFromArgs()) {
   await rm('.prerender', { recursive: true, force: true });
 
   for (const args of [
-    ['build'],
-    ['build', '--ssr', 'src/entry-server.jsx', '--outDir', '.prerender'],
+    ['build', `--base=${base}`],
+    ['build', '--ssr', 'src/entry-server.jsx', '--outDir', '.prerender', `--base=${base}`],
   ]) {
     const result = spawnSync(process.execPath, ['node_modules/vite/bin/vite.js', ...args], {
       stdio: 'inherit',
@@ -115,7 +133,7 @@ export async function buildSite() {
 
     const routes = getRoutes(projects, profile, projectPath);
     for (const page of routes) {
-      const head = buildHead(page, profile);
+      const head = buildHead(page, profile, base);
       const file = page.route.endsWith('.html')
         ? `dist${page.route}`
         : `dist${page.route}index.html`;
@@ -126,14 +144,18 @@ export async function buildSite() {
       );
     }
 
+    await writeFile('dist/.nojekyll', '');
     await writeFile(
       'dist/robots.txt',
-      `User-agent: *\nAllow: /\nSitemap: ${profile.origin}/sitemap.xml\n`,
+      `User-agent: *\nAllow: /\nSitemap: ${profile.origin}${applyBasePath('/sitemap.xml', base)}\n`,
     );
 
     const sitemapEntries = routes
       .filter((p) => p.route !== '/404.html')
-      .map((p) => `  <url><loc>${escapeHtml(`${profile.origin}${p.route}`)}</loc></url>`)
+      .map(
+        (p) =>
+          `  <url><loc>${escapeHtml(`${profile.origin}${applyBasePath(p.route, base)}`)}</loc></url>`,
+      )
       .join('\n');
     await writeFile(
       'dist/sitemap.xml',

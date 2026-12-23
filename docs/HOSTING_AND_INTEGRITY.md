@@ -15,9 +15,9 @@ The checker (`scripts/check.mjs`) and test suite (`tests/portfolio.test.mjs`) ve
 
 ## Hosting & Source Privacy
 
-- **Access Split:** The website is intended to be public while the GitHub source repository stays private.
-- **Independent Publishing:** GitHub Actions validates builds and checks, but does **not** automatically deploy the hosted Sites output. Run `npm run build` and publish `dist/` through the existing Sites project after review.
-- **Static Portability:** The `dist/` output works on any static host (`npm run build`), requiring no backend runtime, database, or API keys.
+- **Public GitHub Pages Hosting:** Deployed directly from `giridharreddy-dev/giridhar-portfolio` via `.github/workflows/pages.yml` (`npm run build:pages` & `npm run check:pages`) to **`https://giridharreddy-dev.github.io/giridhar-portfolio/`**.
+- **Automated Deployment:** Pushes to `main` build subpath-aware static HTML (`--base=/giridhar-portfolio/`) and deploy to GitHub Pages via `actions/deploy-pages`.
+- **Static Portability:** The `dist/` output includes `.nojekyll` and works on GitHub Pages or any static host requiring zero backend runtime, database, or API keys.
 
 ## Content & Asset Integrity
 

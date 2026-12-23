@@ -1,6 +1,11 @@
 # Giridhar Reddy Challa — Portfolio
 
-A personal developer portfolio built with **React and Vite**. Production routes are prerendered to static HTML (`/`, `/links/`, `/resume/`, `/projects/cpms/`, `/projects/smartgov/`, `/projects/remotefs/`, `/projects/algotrace/`, `/404.html`) and hydrated by React with strict CSP metadata, self-hosted fonts, and persistent light/dark themes.
+[![Portfolio checks](https://github.com/giridharreddy-dev/giridhar-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/giridharreddy-dev/giridhar-portfolio/actions/workflows/ci.yml)
+[![Publish Portfolio to GitHub Pages](https://github.com/giridharreddy-dev/giridhar-portfolio/actions/workflows/pages.yml/badge.svg)](https://github.com/giridharreddy-dev/giridhar-portfolio/actions/workflows/pages.yml)
+
+**Live Demo (GitHub Pages):** https://giridharreddy-dev.github.io/giridhar-portfolio/
+
+A personal developer portfolio built with **React and Vite**. Production routes are prerendered to static HTML (`/`, `/links/`, `/resume/`, `/projects/cpms/`, `/projects/smartgov/`, `/projects/remotefs/`, `/projects/algotrace/`, `/404.html`) and deployed directly via GitHub Pages with strict CSP metadata, self-hosted fonts, and persistent light/dark themes.
 
 ## Quick Start (Windows / Node.js 24)
 

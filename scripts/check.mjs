@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile, access, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { profile, projects, projectPath, liveApps } from '../src/data/site.js';
+import { profile, projects, projectPath, liveApps, stripBase } from '../src/data/site.js';
+import { applyBasePath, getBaseFromArgs } from './build.mjs';
 
+const base = getBaseFromArgs();
 const routes = ['/', '/links/', '/resume/', ...projects.map(projectPath), '/404.html'];
 const fileFor = (route) =>
   route.endsWith('.html')
@@ -26,13 +28,11 @@ for (const route of routes) {
   }
 
   assert(html.includes('<meta name="description"'), `${route}: description`);
-  assert(html.includes(`rel="canonical" href="${profile.origin}${route}"`), `${route}: canonical`);
+  const canonicalUrl = `${profile.origin}${applyBasePath(route, base)}`;
+  assert(html.includes(`rel="canonical" href="${canonicalUrl}"`), `${route}: canonical`);
   assert(html.includes('<meta property="og:title"'), `${route}: og:title`);
   assert(html.includes('<meta property="og:description"'), `${route}: og:description`);
-  assert(
-    html.includes(`<meta property="og:url" content="${profile.origin}${route}"`),
-    `${route}: og:url`,
-  );
+  assert(html.includes(`<meta property="og:url" content="${canonicalUrl}"`), `${route}: og:url`);
   assert(html.includes('og:image'), `${route}: social image`);
   assert(html.includes('<meta name="twitter:card"'), `${route}: twitter:card`);
   assert(html.includes('<meta name="twitter:title"'), `${route}: twitter:title`);
@@ -94,9 +94,10 @@ for (const [route, html] of pages) {
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const raw = match[1].replaceAll('&amp;', '&');
     if (/^(mailto:|data:|https?:)/.test(raw)) continue;
-    const target = new URL(raw, profile.origin + route);
+    const target = new URL(raw, profile.origin + applyBasePath(route, base));
     if (target.origin !== profile.origin) continue;
-    const pageRoute = target.pathname === '/' ? '/' : target.pathname;
+    const strippedPath = stripBase(target.pathname, base);
+    const pageRoute = strippedPath === '/' ? '/' : strippedPath;
     const file = path.extname(pageRoute) ? `dist${pageRoute}` : fileFor(pageRoute);
     await access(file).catch(() => {
       throw new Error(`${route}: missing link or asset ${raw}`);
@@ -112,11 +113,13 @@ for (const [route, html] of pages) {
 for (const asset of await readdir('dist/assets')) {
   if (!asset.endsWith('.css')) continue;
   const css = await readFile(`dist/assets/${asset}`, 'utf8');
-  for (const match of css.matchAll(/url\((?:["']?)(\/assets\/[^)"']+)/g))
-    await access(`dist${match[1]}`);
+  for (const match of css.matchAll(/url\((?:["']?)(\/[^)"']+)/g)) {
+    await access(`dist${stripBase(match[1], base)}`);
+  }
 }
 
 for (const asset of [
+  '.nojekyll',
   'social-card.png',
   'favicon.svg',
   'theme.js',
@@ -129,7 +132,7 @@ for (const asset of [
 
 const robotsTxt = await readFile('dist/robots.txt', 'utf8');
 assert(
-  robotsTxt.includes(`Sitemap: ${profile.origin}/sitemap.xml`),
+  robotsTxt.includes(`Sitemap: ${profile.origin}${applyBasePath('/sitemap.xml', base)}`),
   'robots.txt must declare sitemap URL',
 );
 
@@ -139,7 +142,7 @@ for (const route of routes) {
     assert(!sitemapXml.includes('/404.html'), 'sitemap.xml must exclude /404.html');
   } else {
     assert(
-      sitemapXml.includes(`<loc>${profile.origin}${route}</loc>`),
+      sitemapXml.includes(`<loc>${profile.origin}${applyBasePath(route, base)}</loc>`),
       `sitemap.xml missing ${route}`,
     );
   }

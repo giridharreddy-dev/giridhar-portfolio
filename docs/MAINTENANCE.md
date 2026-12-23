@@ -5,10 +5,9 @@
 1. Edit `src/data/site.js`.
 2. Check factual statements against your implementation and its README.
 3. Add or replace project images in `public/projects/`. Use images that show sample data when publishing.
-4. Run `npm run format`, `npm run build`, `npm run check`, and `npm test`.
+4. Run `npm run format`, `npm run build`, `npm run check`, `npm test`, `npm run build:pages`, and `npm run check:pages`.
 5. Start `npm run preview`. Review the home page and changed case studies on a narrow phone and a desktop.
-6. Push the reviewed source to the private GitHub repository.
-7. Publish the matching build through the existing Sites project. GitHub CI does not deploy automatically.
+6. Push to `main`: `.github/workflows/ci.yml` verifies formatting, checks, and tests while `.github/workflows/pages.yml` publishes `dist/` to `https://giridharreddy-dev.github.io/giridhar-portfolio/`.
 
 ## Adding a project
 
@@ -55,4 +54,4 @@ The output is also portable to any static host that serves directory `index.html
 
 `liveApps` in `src/data/site.js` drives `/links/`. Verify each destination before changing a URL. Keep browser-only data boundaries and the separate Render / Google AI Studio versions explicit.
 
-The CPMS React, AlgoTrace, and CrushCache repositories now have GitHub Actions workflows that build and deploy GitHub Pages after pushes to main. CPMS deploys changes under `CPMS-React/`. Password Generator uses its pre-existing main-branch Pages deployment and a separate test workflow. Check Actions before assuming a push is live. These workflows do not publish this private portfolio repository.
+The CPMS React, AlgoTrace, CrushCache, and Portfolio repositories have GitHub Actions workflows that build and deploy GitHub Pages after pushes to `main`. Password Generator uses its pre-existing `main`-branch Pages deployment and a separate test workflow. Check Actions before assuming a push is live.

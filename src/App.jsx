@@ -8,6 +8,7 @@ import {
   projectPath,
   resolveProject,
   liveApps,
+  withBase,
 } from './data/site.js';
 import { Icon } from './components/Icon.jsx';
 
@@ -76,7 +77,7 @@ function SocialLinks({ theme, toggleTheme }) {
         </li>
       </ul>
       <div className="sidebar-actions">
-        <a href="/resume/" className="pill-link">
+        <a href={withBase('/resume/')} className="pill-link">
           <Icon name="file" />
           Resume
         </a>
@@ -108,7 +109,7 @@ function SplitSidebar({ activeSection, onSelectSection, theme, toggleTheme }) {
       <div className="sidebar-top">
         <div className="sidebar-identity">
           <h1>
-            <a href="/">{profile.name}</a>
+            <a href={withBase('/')}>{profile.name}</a>
           </h1>
           <h2>Computer Science &amp; Engineering Student</h2>
           <p className="sidebar-tagline">
@@ -138,8 +139,8 @@ function SplitSidebar({ activeSection, onSelectSection, theme, toggleTheme }) {
           <div className="mobile-quick-links">
             <a href="#projects">Projects</a>
             <a href="#focus">Focus</a>
-            <a href="/links/">Live archive</a>
-            <a href="/resume/">Resume</a>
+            <a href={withBase('/links/')}>Live archive</a>
+            <a href={withBase('/resume/')}>Resume</a>
             <a href="#contact">Contact</a>
           </div>
         </nav>
@@ -177,7 +178,7 @@ function SubpageHeader({ livePage, resumePage, theme, toggleTheme }) {
   return (
     <header className="subpage-header" ref={headerRef}>
       <div className="container subpage-header-inner">
-        <a href="/" className="brand" aria-label={`${profile.shortName} home`}>
+        <a href={withBase('/')} className="brand" aria-label={`${profile.shortName} home`}>
           <span className="brand-mark" aria-hidden="true">
             gr<span>.</span>
           </span>
@@ -188,27 +189,27 @@ function SubpageHeader({ livePage, resumePage, theme, toggleTheme }) {
           aria-label="Main navigation"
           className={menu ? 'subpage-nav is-open' : 'subpage-nav'}
         >
-          <a href="/#about" onClick={() => setMenu(false)}>
+          <a href={withBase('/#about')} onClick={() => setMenu(false)}>
             About
           </a>
-          <a href="/#projects" onClick={() => setMenu(false)}>
+          <a href={withBase('/#projects')} onClick={() => setMenu(false)}>
             Projects
           </a>
           <a
-            href="/links/"
+            href={withBase('/links/')}
             aria-current={livePage ? 'page' : undefined}
             onClick={() => setMenu(false)}
           >
             Archive &amp; Live Apps
           </a>
           <a
-            href="/resume/"
+            href={withBase('/resume/')}
             aria-current={resumePage ? 'page' : undefined}
             onClick={() => setMenu(false)}
           >
             Resume
           </a>
-          <a href="/#contact" className="nav-accent" onClick={() => setMenu(false)}>
+          <a href={withBase('/#contact')} className="nav-accent" onClick={() => setMenu(false)}>
             Contact
           </a>
         </nav>
@@ -263,20 +264,20 @@ function AboutSection() {
         </p>
         <p>
           My recent work spans full-stack placement workflows in{' '}
-          <a className="prose-link" href="/projects/cpms/">
+          <a className="prose-link" href={withBase('/projects/cpms/')}>
             Campus Placement Management System (CPMS)
           </a>
           , serving as primary developer (via AI-assisted engineering) on{' '}
-          <a className="prose-link" href="/projects/smartgov/">
+          <a className="prose-link" href={withBase('/projects/smartgov/')}>
             SmartGovAI-2026
           </a>
           —an English-default trilingual Flask healthcare portal—building{' '}
-          <a className="prose-link" href="/projects/algotrace/">
+          <a className="prose-link" href={withBase('/projects/algotrace/')}>
             AlgoTrace
           </a>{' '}
           to step through 36 algorithms in Pyodide WebAssembly, and implementing client/server file
           operations in{' '}
-          <a className="prose-link" href="/projects/remotefs/">
+          <a className="prose-link" href={withBase('/projects/remotefs/')}>
             RemoteFS
           </a>{' '}
           using Java RMI.
@@ -308,7 +309,7 @@ function FocusSection() {
               <div className="card-meta">{item.period}</div>
               <div className="card-content">
                 <h3>
-                  <a className="card-primary-link" href={item.href}>
+                  <a className="card-primary-link" href={withBase(item.href)}>
                     <span className="card-hit-area" aria-hidden="true" />
                     <span>{item.title}</span>
                     <Icon name="external" className="arrow-tilt" />
@@ -321,7 +322,7 @@ function FocusSection() {
                     {item.links.map((link) => (
                       <li key={link.label}>
                         {link.internal ? (
-                          <a href={link.href}>
+                          <a href={withBase(link.href)}>
                             <Icon name="file" />
                             {link.label}
                           </a>
@@ -342,7 +343,7 @@ function FocusSection() {
         ))}
       </ol>
       <div className="section-cta-wrap">
-        <a className="section-cta-link" href="/resume/">
+        <a className="section-cta-link" href={withBase('/resume/')}>
           <span>View Printable Academic Resume</span>
           <Icon name="external" className="arrow-tilt" />
         </a>
@@ -384,7 +385,7 @@ function ProjectsSection() {
               <div className="card-overlay" aria-hidden="true" />
               <div className="project-thumb-wrap">
                 <img
-                  src={project.image}
+                  src={withBase(project.image)}
                   alt={project.imageAlt}
                   width={project.imageWidth}
                   height={project.imageHeight}
@@ -395,7 +396,7 @@ function ProjectsSection() {
               </div>
               <div className="card-content">
                 <h3>
-                  <a className="card-primary-link" href={projectPath(project)}>
+                  <a className="card-primary-link" href={withBase(projectPath(project))}>
                     <span className="card-hit-area" aria-hidden="true" />
                     <span>{project.shortName}</span>
                     <Icon name="external" className="arrow-tilt" />
@@ -404,7 +405,7 @@ function ProjectsSection() {
                 <p className="card-summary">{project.summary}</p>
                 <ul className="card-sublinks">
                   <li>
-                    <a href={projectPath(project)}>
+                    <a href={withBase(projectPath(project))}>
                       <Icon name="book" />
                       Case study ({project.index})
                     </a>
@@ -431,7 +432,7 @@ function ProjectsSection() {
         ))}
       </ul>
       <div className="section-cta-wrap">
-        <a className="section-cta-link archive-arrow-link" href="/links/">
+        <a className="section-cta-link archive-arrow-link" href={withBase('/links/')}>
           <span>View Full Project Archive &amp; Live Apps</span>
           <Icon name="arrow" className="arrow-slide" />
         </a>
@@ -456,7 +457,7 @@ function SkillsSection() {
                 </span>
                 <h3>{group.title}</h3>
               </div>
-              <a className="skill-proof-link" href={group.href}>
+              <a className="skill-proof-link" href={withBase(group.href)}>
                 {group.proof}
                 <Icon name="external" />
               </a>
@@ -515,7 +516,7 @@ function ContactSection() {
             <Icon name={copyState === 'copied' ? 'check' : 'copy'} />
             {copyState === 'copied' ? 'Email copied' : 'Copy email'}
           </button>
-          <a className="button button-ghost" href="/resume/">
+          <a className="button button-ghost" href={withBase('/resume/')}>
             <Icon name="file" />
             Resume
           </a>
@@ -543,7 +544,8 @@ function Footer({ compact = false }) {
       <div className="colophon-meta">
         <span>
           <span suppressHydrationWarning>{new Date().getFullYear()}</span> ·{' '}
-          <a href="/resume/">Academic Resume</a> · <a href="/links/">Project Archive</a>
+          <a href={withBase('/resume/')}>Academic Resume</a> ·{' '}
+          <a href={withBase('/links/')}>Project Archive</a>
         </span>
         <a href="#main">
           Back to top
@@ -602,7 +604,7 @@ function ProjectPage({ project }) {
   return (
     <main id="main" className="case-page" tabIndex={-1}>
       <div className="container">
-        <a className="back-link" href="/#projects">
+        <a className="back-link" href={withBase('/#projects')}>
           <Icon name="arrow" />
           All projects
         </a>
@@ -635,7 +637,7 @@ function ProjectPage({ project }) {
         </div>
         <figure className={`case-figure figure-${project.slug}`}>
           <img
-            src={project.image}
+            src={withBase(project.image)}
             alt={project.imageAlt}
             width={project.imageWidth}
             height={project.imageHeight}
@@ -736,7 +738,7 @@ function ProjectPage({ project }) {
             </section>
           </div>
         </div>
-        <a className="next-project" href={projectPath(next)}>
+        <a className="next-project" href={withBase(projectPath(next))}>
           <div>
             <span className="micro-label">NEXT PROJECT</span>
             <h2>{next.name}</h2>
@@ -751,7 +753,7 @@ function ProjectPage({ project }) {
 function LiveAppsPage() {
   return (
     <main id="main" className="archive-page container" tabIndex={-1}>
-      <a className="back-link" href="/">
+      <a className="back-link" href={withBase('/')}>
         <Icon name="arrow" />
         {profile.name}
       </a>
@@ -801,7 +803,7 @@ function LiveAppsPage() {
               ))}
               <tr>
                 <td className="archive-name">
-                  <a href="/projects/remotefs/">
+                  <a href={withBase('/projects/remotefs/')}>
                     RemoteFS
                     <Icon name="arrow" />
                   </a>
@@ -811,7 +813,7 @@ function LiveAppsPage() {
                   <TechPills items={['Java 11+', 'RMI', 'java.nio.file']} />
                 </td>
                 <td className="archive-links">
-                  <a href="/projects/remotefs/">Case study</a>
+                  <a href={withBase('/projects/remotefs/')}>Case study</a>
                   <External href={`${profile.github}/remoteFS`}>Source</External>
                 </td>
               </tr>
@@ -862,7 +864,7 @@ function LiveAppsPage() {
             architecture and compilation steps.
           </p>
         </div>
-        <a href="/projects/remotefs/" className="button button-secondary">
+        <a href={withBase('/projects/remotefs/')} className="button button-secondary">
           Read case study <Icon name="arrow" />
         </a>
       </aside>
@@ -883,12 +885,12 @@ function ResumePage() {
   return (
     <main id="main" className="resume-page container" tabIndex={-1}>
       <div className="resume-toolbar">
-        <a className="back-link" href="/">
+        <a className="back-link" href={withBase('/')}>
           <Icon name="arrow" />
           Back to the portfolio
         </a>
         <div className="resume-toolbar-actions">
-          <a className="button button-secondary" href="/links/">
+          <a className="button button-secondary" href={withBase('/links/')}>
             Project archive <Icon name="arrow" />
           </a>
           <button type="button" className="button button-primary" onClick={printResume}>
@@ -964,13 +966,13 @@ function ResumePage() {
               <div className="resume-project-item" key={p.slug}>
                 <div className="resume-row">
                   <h3>
-                    <a href={projectPath(p)}>{p.name}</a>
+                    <a href={withBase(projectPath(p))}>{p.name}</a>
                   </h3>
                   <span className="resume-stack">{p.stack.join(' · ')}</span>
                 </div>
                 <p>{p.summary}</p>
                 <div className="resume-item-links">
-                  <a href={projectPath(p)}>Case study</a>
+                  <a href={withBase(projectPath(p))}>Case study</a>
                   {p.demo && <External href={p.demo}>Live demo</External>}
                   <External href={p.source}>GitHub source</External>
                 </div>
@@ -1001,7 +1003,7 @@ function NotFound() {
       <p className="eyebrow">404 / PAGE NOT FOUND</p>
       <h1>This page took a different path.</h1>
       <p>The link may have moved. The projects are still here.</p>
-      <a className="button button-primary" href="/">
+      <a className="button button-primary" href={withBase('/')}>
         Back to the portfolio
         <Icon name="arrow" />
       </a>

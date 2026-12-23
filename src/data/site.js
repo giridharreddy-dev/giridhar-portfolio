@@ -9,8 +9,48 @@ export const profile = {
   github: 'https://github.com/giridharreddy-dev',
   linkedin: 'https://www.linkedin.com/in/giridhar-reddy-challa-b39556404/',
   leetcode: 'https://leetcode.com/u/ObscuraX86/',
-  origin: 'https://giridhar-reddy-portfolio.blondhawk257.chatgpt.site',
+  origin: 'https://giridharreddy-dev.github.io',
 };
+
+export function normalizeBasePath(value = '/') {
+  const trimmed = String(value || '/').trim();
+  if (!trimmed || trimmed === '/') return '/';
+  return `/${trimmed.replace(/^\/+|\/+$/g, '')}/`;
+}
+
+const RUNTIME_BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) ||
+  (typeof process !== 'undefined' && process.env && process.env.BASE_PATH) ||
+  '/';
+
+export const basePath = normalizeBasePath(RUNTIME_BASE);
+const basePrefix = basePath === '/' ? '' : basePath.slice(0, -1);
+
+export function applyBase(route = '/', base = basePath) {
+  const normalizedBase = normalizeBasePath(base);
+  const raw = String(route || '/');
+  if (!raw || raw.startsWith('#') || /^(?:https?:|mailto:|data:)/.test(raw)) return raw;
+  const clean = raw.startsWith('/') ? raw : `/${raw}`;
+  if (normalizedBase === '/') return clean;
+  const prefix = normalizedBase.slice(0, -1);
+  if (clean === prefix || clean.startsWith(`${prefix}/`)) return clean;
+  return clean === '/' ? `${prefix}/` : `${prefix}${clean}`;
+}
+
+export function stripBase(pathname = '/', base = basePath) {
+  const normalizedBase = normalizeBasePath(base);
+  const raw = String(pathname || '/');
+  if (normalizedBase === '/') return raw;
+  const prefix = normalizedBase.slice(0, -1);
+  if (raw === prefix || raw.startsWith(`${prefix}/`)) {
+    return raw.slice(prefix.length) || '/';
+  }
+  return raw;
+}
+
+export function withBase(route = '/') {
+  return applyBase(route, basePath);
+}
 
 export const projects = [
   {
@@ -368,8 +408,7 @@ export const skillGroups = [
   },
 ];
 export function normalizePath(path = '/') {
-  const clean = String(path)
-    .split(/[?#]/)[0]
+  const clean = stripBase(String(path).split(/[?#]/)[0])
     .replace(/\/index\.html$/, '')
     .replace(/\/+$/, '');
   return clean || '/';

@@ -7,6 +7,8 @@ import {
   profile,
   projects,
   liveApps,
+  applyBase,
+  stripBase,
   normalizePath,
   projectPath,
   resolveProject,
@@ -22,6 +24,16 @@ describe('site data and routing helpers', () => {
     assert.equal(normalizePath('/projects/cpms/'), '/projects/cpms');
     assert.equal(normalizePath('/projects/cpms/index.html?view=1#scope'), '/projects/cpms');
     assert.equal(normalizePath('/404.html'), '/404.html');
+    assert.equal(
+      applyBase('/projects/cpms/', '/giridhar-portfolio/'),
+      '/giridhar-portfolio/projects/cpms/',
+    );
+    assert.equal(applyBase('/', '/giridhar-portfolio/'), '/giridhar-portfolio/');
+    assert.equal(
+      stripBase('/giridhar-portfolio/projects/cpms/', '/giridhar-portfolio/'),
+      '/projects/cpms/',
+    );
+    assert.equal(stripBase('/giridhar-portfolio/', '/giridhar-portfolio/'), '/');
   });
 
   test('resolveProject matches normalized case-study routes and rejects unknown slugs', () => {
@@ -160,6 +172,7 @@ describe('prerendered production bundle', () => {
       assert(sitemap.includes(`<loc>${profile.origin}${projectPath(project)}</loc>`));
     }
     assert.equal(existsSync('.prerender'), false, '.prerender directory is cleaned after build');
+    assert.equal(existsSync('dist/.nojekyll'), true, 'dist/.nojekyll is emitted for GitHub Pages');
     assert.equal(existsSync('dist/inter-license.txt'), true, 'dist/inter-license.txt is bundled');
     const notFoundHtml = await readFile('dist/404.html', 'utf8');
     assert(notFoundHtml.includes('<meta name="robots" content="noindex"'));

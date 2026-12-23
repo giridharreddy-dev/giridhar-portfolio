@@ -9,7 +9,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build.mjs --base=/giridhar-portfolio/",
     "check": "node scripts/check.mjs",
+    "check:pages": "node scripts/check.mjs --base=/giridhar-portfolio/",
     "test": "node --test tests/*.test.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "format": "prettier --write .",
